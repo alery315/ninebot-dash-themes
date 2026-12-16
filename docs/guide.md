@@ -125,8 +125,6 @@ python3 tools/theme.py check
 {
   "themes": [
     "themes/nightline_g_vivid",
-    "themes/nightline_85",
-    "themes/kafka_nocturne",
     "themes/lunar_ride"
   ]
 }
@@ -156,7 +154,7 @@ git commit -m "Add Lunar Ride 1.0.0"
 git push origin main
 ```
 
-4. **从手机选择**　主题 → 主题市场 / 导入 → Git 导入，输入 `alery315/ninebot-dash-themes`。子目录留空会展示多套主题，点目录即导入并切换。也可直接用 `alery315/ninebot-dash-themes#themes/lunar_ride`。只有一套时，1.7.1 会直接尝试该目录。若缓存未更新，可用 `alery315/ninebot-dash-themes@提交的完整SHA#themes/lunar_ride` 固定到某次提交，或下载单个离线包。
+4. **从手机选择**　主题 → 主题市场 / 导入 → Git 导入，输入 `alery315/ninebot-dash-themes`。添加第二套主题后，留空子目录会显示列表，点目录即可导入并切换。也可直接用 `alery315/ninebot-dash-themes#themes/lunar_ride`。只有一套时，1.7.1 会直接尝试该目录。若缓存未更新，可用 `alery315/ninebot-dash-themes@提交的完整SHA#themes/lunar_ride` 固定到某次提交，或下载单个离线包。
 5. **退回旧版**　快速回退可用 `packages/` 里保留的旧安装包。本地导入和 Git 导入的安装标识不同。如需把旧设计重新推送到 Git 版，恢复该主题目录的已知可用内容，使用高于当前版的新版本号再打包，保留历史提交。
 
 ## 排查

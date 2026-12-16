@@ -1,10 +1,28 @@
 # NinebotDash · 夜行列车
 
-九号 5 英寸仪表投屏主题合集，画布 848 × 480。使用 NinebotDash 1.7.1 制作，以手机投屏运行，无需刷写车辆固件。
+**NIGHTLINE G 4.0.0**　九号 5 英寸投屏主题，848 × 480。六档角色随换挡切换，光效跟随纵向 G 值变化。英文仪表支持简化路线导航，速度和功率满刻度为 85 km/h 和 6000 W。
 
-[安装方法](#安装方法) · [制作新主题](docs/guide.md) · [六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4)
+[安装方法](#安装方法) · [离线安装包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.0.0.ndtheme) · [六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4) · [制作新主题](docs/guide.md)
 
-![NIGHTLINE G 的 A 档，左侧为速度、功率与纵向 G，右侧为电量与胎压](themes/nightline_g_vivid/preview.jpg)
+## NIGHTLINE G
+
+六张图来自同一套主题的模拟骑行，点击可查看原图。
+
+| **A · Kafka**　玫红 | **E · Hearthlorn**　冰蓝 |
+| :---: | :---: |
+| [![A 档 Kafka · 玫红仪表预览](themes/nightline_g_vivid/preview.jpg)](themes/nightline_g_vivid/preview.jpg) | [![E 档 Hearthlorn · 冰蓝仪表预览](examples/nightline_g_vivid/gear-e.jpg)](examples/nightline_g_vivid/gear-e.jpg) |
+
+| **D · Xuan Quan**　翠绿 | **S · Firefly**　青蓝 |
+| :---: | :---: |
+| [![D 档 Xuan Quan · 翠绿仪表预览](examples/nightline_g_vivid/gear-d.jpg)](examples/nightline_g_vivid/gear-d.jpg) | [![S 档 Firefly · 青蓝仪表预览](examples/nightline_g_vivid/gear-s.jpg)](examples/nightline_g_vivid/gear-s.jpg) |
+
+| **X1 · Berta III**　紫罗兰 | **X2 · Obsidian**　绯红 |
+| :---: | :---: |
+| [![X1 档 Berta III · 紫罗兰仪表预览](examples/nightline_g_vivid/gear-x1.jpg)](examples/nightline_g_vivid/gear-x1.jpg) | [![X2 档 Obsidian · 绯红仪表预览](examples/nightline_g_vivid/gear-x2.jpg)](examples/nightline_g_vivid/gear-x2.jpg) |
+
+实际可用档位取决于车辆，档位未知时显示 Kafka。速度和功率刻度只影响画面比例。纵向 G 是估算值，负功率触发薄荷色回收光。`AIR` 表示室外气温，`BMS` 表示当前电池数据来源。系统顶栏和右上浮窗由原车叠加。
+
+[导航状态](examples/nightline_g_vivid/navigation.jpg) · [未连接车辆](examples/nightline_g_vivid/no-ble.jpg) · [Swift 绘制代码](themes/nightline_g_vivid/NightlineTheme.swift)
 
 ## 安装方法
 
@@ -14,30 +32,9 @@
 https://github.com/alery315/ninebot-dash-themes
 ```
 
-出现列表后，点一个目录即可安装并切换。想装第二套就再次导入，已装的主题可在主题页切换。也可以把表中完整的目录名填到「多主题合集子目录」直接拉取。
+当前合集只有一套主题，NinebotDash 1.7.1 会直接拉取 NIGHTLINE G。以后添加其他主题后，同一地址会列出各主题目录。需要指定这一套时，子目录填 `themes/nightline_g_vivid`。
 
-| 子目录 | 版本与区别 | 离线备用 |
-| --- | --- | --- |
-| [`themes/nightline_g_vivid`](themes/nightline_g_vivid) | **4.0.0 · NIGHTLINE G**　英文仪表，六档角色，纵向 G 与光效联动，简化路线导航 | [下载 .ndtheme](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.0.0.ndtheme) |
-| [`themes/nightline_85`](themes/nightline_85) | **3.2.1 · 六色星轨 85**　中文经典版，六档角色，85 km/h、6000 W 满刻度 | [下载 .ndtheme](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_85-v3.2.1.ndtheme) |
-| [`themes/kafka_nocturne`](themes/kafka_nocturne) | **2.0.0 · 卡芙卡夜行列车**　中文单角色版，换挡改变光色，列车随速度移动 | [下载 .ndtheme](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/kafka_nocturne-v2.0.0.ndtheme) |
-
-网络不稳时，下载所需的单个 `.ndtheme`，从 App 的本地文件入口导入。GitHub 的 **Download ZIP** 会包含所有版本、工具和演示文件，整仓 ZIP 超出单主题容量限制。此前用本地包安装的同款主题，可能与 Git 版各显示一份。
-
-| [六色星轨 85](themes/nightline_85) | [卡芙卡夜行列车](themes/kafka_nocturne) |
-| --- | --- |
-| ![六色星轨 85 预览](themes/nightline_85/preview.jpg) | ![卡芙卡单角色预览](themes/kafka_nocturne/preview.jpg) |
-
-## NIGHTLINE G
-
-| A | E | D | S | X1 | X2 |
-| --- | --- | --- | --- | --- | --- |
-| Kafka | Hearthlorn | Xuan Quan | Firefly | Berta III | Obsidian |
-| 玫红 | 冰蓝 | 翠绿 | 青蓝 | 紫罗兰 | 绯红 |
-
-实际可用档位取决于车辆，档位未知时显示 Kafka。速度和功率刻度只影响画面比例。纵向 G 是估算值，负功率触发薄荷色回收光。`AIR` 表示室外气温，`BMS` 表示当前电池数据来源。系统顶栏和右上浮窗由原车叠加。
-
-[导航状态](examples/nightline_g_vivid/navigation.jpg) · [未连接车辆](examples/nightline_g_vivid/no-ble.jpg) · [Swift 绘制代码](themes/nightline_g_vivid/NightlineTheme.swift)
+网络不稳时，可下载 [NIGHTLINE G 4.0.0 离线包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.0.0.ndtheme)，从 App 的本地文件入口导入。GitHub 的 **Download ZIP** 包含源码、工具和视频，超出单主题容量限制。本地包和 Git 版可能在主题页各显示一份。
 
 ## 增加一套主题
 
