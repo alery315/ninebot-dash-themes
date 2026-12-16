@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "kafka_nocturne",
+  "name": "卡芙卡 · 夜行列车",
+  "shortTag": "夜行列车",
+  "subtitle": "卡芙卡动态立绘 · 六挡光效",
+  "description": "5 英寸屏单人物版。卡芙卡眨眼，发丝随呼吸轻摆。六挡改变光效与仪表色彩。车速联动星轨和列车。功率琴弦在停车后切换为仪表读数。导航时地图与车速置于左侧。非官方，供个人使用。",
+  "version": "2.0.0",
+  "minAppVersion": "1.7.1",
+  "author": "Trailblazer",
+  "license": "UNLICENSED",
+  "appearance": "dark",
+  "brands": [
+    "ninebot"
+  ],
+  "screens": [
+    "5inch"
+  ],
+  "tags": [
+    "scifi",
+    "navigation"
+  ],
+  "entryFile": "AstralKafkaTheme.swift",
+  "entry": "drawAstralKafkaTheme",
+  "assets": [
+    "assets/express.png",
+    "assets/k0.png",
+    "assets/k1.png",
+    "assets/k10.png",
+    "assets/k11.png",
+    "assets/k12.png",
+    "assets/k13.png",
+    "assets/k14.png",
+    "assets/k15.png",
+    "assets/k16.png",
+    "assets/k17.png",
+    "assets/k18.png",
+    "assets/k19.png",
+    "assets/k2.png",
+    "assets/k20.png",
+    "assets/k21.png",
+    "assets/k22.png",
+    "assets/k23.png",
+    "assets/k24.png",
+    "assets/k25.png",
+    "assets/k26.png",
+    "assets/k27.png",
+    "assets/k3.png",
+    "assets/k4.png",
+    "assets/k5.png",
+    "assets/k6.png",
+    "assets/k7.png",
+    "assets/k8.png",
+    "assets/k9.png",
+    "assets/velvet.png"
+  ],
+  "capabilities": {
+    "reactive": true,
+    "navigation": true,
+    "mapBackdrop": true,
+    "continuousDynamic": true,
+    "fullScreenMap": false,
+    "requiresNinebotBLE": false,
+    "usesGear": true,
+    "nitroOpaqueTakeover": false,
+    "customWallpaper": false
+  },
+  "preview": "preview.jpg"
+}
