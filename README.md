@@ -8,17 +8,32 @@
 
 六张图来自同一套主题的模拟骑行，点击可查看原图。
 
-| **A · Kafka**　玫红 | **E · Hearthlorn**　冰蓝 |
-| :---: | :---: |
-| [![A 档 Kafka · 玫红仪表预览](themes/nightline_g_vivid/preview.jpg)](themes/nightline_g_vivid/preview.jpg) | [![E 档 Hearthlorn · 冰蓝仪表预览](examples/nightline_g_vivid/gear-e.jpg)](examples/nightline_g_vivid/gear-e.jpg) |
-
-| **D · Xuan Quan**　翠绿 | **S · Firefly**　青蓝 |
-| :---: | :---: |
-| [![D 档 Xuan Quan · 翠绿仪表预览](examples/nightline_g_vivid/gear-d.jpg)](examples/nightline_g_vivid/gear-d.jpg) | [![S 档 Firefly · 青蓝仪表预览](examples/nightline_g_vivid/gear-s.jpg)](examples/nightline_g_vivid/gear-s.jpg) |
-
-| **X1 · Berta III**　紫罗兰 | **X2 · Obsidian**　绯红 |
-| :---: | :---: |
-| [![X1 档 Berta III · 紫罗兰仪表预览](examples/nightline_g_vivid/gear-x1.jpg)](examples/nightline_g_vivid/gear-x1.jpg) | [![X2 档 Obsidian · 绯红仪表预览](examples/nightline_g_vivid/gear-x2.jpg)](examples/nightline_g_vivid/gear-x2.jpg) |
+<table>
+  <tr>
+    <th width="50%" align="center">A · Kafka　玫红</th>
+    <th width="50%" align="center">E · Hearthlorn　冰蓝</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="themes/nightline_g_vivid/preview.jpg"><img src="themes/nightline_g_vivid/preview.jpg" alt="A 档 Kafka · 玫红仪表预览" width="100%"></a></td>
+    <td width="50%"><a href="examples/nightline_g_vivid/gear-e.jpg"><img src="examples/nightline_g_vivid/gear-e.jpg" alt="E 档 Hearthlorn · 冰蓝仪表预览" width="100%"></a></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">D · Xuan Quan　翠绿</th>
+    <th width="50%" align="center">S · Firefly　青蓝</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="examples/nightline_g_vivid/gear-d.jpg"><img src="examples/nightline_g_vivid/gear-d.jpg" alt="D 档 Xuan Quan · 翠绿仪表预览" width="100%"></a></td>
+    <td width="50%"><a href="examples/nightline_g_vivid/gear-s.jpg"><img src="examples/nightline_g_vivid/gear-s.jpg" alt="S 档 Firefly · 青蓝仪表预览" width="100%"></a></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">X1 · Berta III　紫罗兰</th>
+    <th width="50%" align="center">X2 · Obsidian　绯红</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="examples/nightline_g_vivid/gear-x1.jpg"><img src="examples/nightline_g_vivid/gear-x1.jpg" alt="X1 档 Berta III · 紫罗兰仪表预览" width="100%"></a></td>
+    <td width="50%"><a href="examples/nightline_g_vivid/gear-x2.jpg"><img src="examples/nightline_g_vivid/gear-x2.jpg" alt="X2 档 Obsidian · 绯红仪表预览" width="100%"></a></td>
+  </tr>
+</table>
 
 实际可用档位取决于车辆，档位未知时显示 Kafka。速度和功率刻度只影响画面比例。纵向 G 是估算值，负功率触发薄荷色回收光。`AIR` 表示室外气温，`BMS` 表示当前电池数据来源。系统顶栏和右上浮窗由原车叠加。
 
