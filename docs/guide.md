@@ -168,4 +168,4 @@ git push origin main
 | 换人物后眨眼错位 | 检查六张姿态的人脸锚点和半闭、闭眼覆盖图，最后检查第 0 档的 `fix` |
 | 仪表 G 值不动 | 确认车辆 BLE 速度可用，速度在变化。停车或匀速时光效会收敛，不能用静态封面判断联动 |
 
-参考 [上游合集规范](https://github.com/zyfzsi/NinebotDash/blob/v1.7.1/docs/HOT_THEME_REPO_SPEC.md) 和 [Android 1.7.1 导入实现](https://github.com/zyfzsi/NinebotDash/blob/v1.7.1/AndroidApp/core/src/main/kotlin/com/zyfzsi/ninebotdash/core/hottheme/ThemeRegistryClient.kt)。这个仓库可以直接导入，未向官方市场投稿。
+参考 [上游合集规范](https://github.com/zyfzsi/NinebotDash/blob/v1.7.1/docs/HOT_THEME_REPO_SPEC.md) 和 [Android 1.7.1 导入实现](https://github.com/zyfzsi/NinebotDash/blob/v1.7.1/AndroidApp/core/src/main/kotlin/com/zyfzsi/ninebotdash/core/hottheme/ThemeRegistryClient.kt)。这个仓库可以直接导入。NIGHTLINE G 的市场收录进度见 [NinebotDash-Themes 投稿 PR #13](https://github.com/zyfzsi/NinebotDash-Themes/pull/13)。
