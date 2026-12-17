@@ -340,6 +340,8 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
     // Read per-dashboard history before the host refreshes the reactive channels.
     let priorSpeed = reactiveFX.deltaSpeedFrac
     let priorG = reactiveFX.warpSurge
+    let priorLight = reactiveFX.warpPhase
+    let holdLeft = reactiveFX.starPhase
     let priorAir = reactiveFX.ambientPhase
     let priorOrbit = reactiveFX.railPulsePhase
     let ctx = beginReactiveThemeFrame(themeKey:"nightline_g_vivid",canvas:canvas,state:reactiveFX,powerFX:powerFX,s:s)
@@ -355,10 +357,19 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
     let valid = !restart && v >= 0.5 && dAbs(fromSpeed)>0.013 && dAbs(fromSpeed)<0.85
     let target = valid ? (agrees ? 0.68*imu+0.32*fromSpeed : fromSpeed) : 0.0
     let signed = restart || v < 0.5 ? 0.0 : priorG+(target-priorG)*(1.0-dExp(-dt/0.105))
-    let mag = dClamp((dAbs(signed)-0.022)/0.19,0.0,1.0)
-    let intensity = mag*mag*(3.0-2.0*mag)
+    // Visual envelope only. Never feed the held peak into the displayed G estimate.
+    let amp = dAbs(signed)
+    let onset = dMax(0.0,amp-0.010)
+    let light = amp <= 0.020 ? onset*10.0 : (amp < 0.120 ? 0.10+(amp-0.020)*7.5 : dMin(1.0,0.85+(amp-0.120)*5.0))
+    let resetLight = restart || v < 0.5 || (signed*priorG < 0.0 && amp > 0.010)
+    let rising = light >= priorLight
+    let remaining = resetLight || rising ? 0.30 : dMax(0.0,holdLeft-dt)
+    let fadeTime = dMax(0.0,dt-holdLeft)
+    let intensity = resetLight || rising ? light : light+(priorLight-light)*dExp(-fadeTime/0.18)
     let signG = signed < 0.0 ? -1.0 : 1.0
     let force = intensity*1.24
+    reactiveFX.warpPhase = intensity
+    reactiveFX.starPhase = remaining
     let air = dRem((ctx.fx.didSnap ? 0.0 : priorAir)+dt*(1.6+0.023*v+3.0*intensity),6.283185307)
     let orbit = dRem((ctx.fx.didSnap ? 0.0 : priorOrbit)+dt*(0.09+0.71*intensity*signG)+6.283185307,6.283185307)
     // These writable channels persist on the installed theme instance, not the vehicle.
@@ -381,7 +392,7 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
     let regen = ctx.signals.hasPower && w < 0.0
     let part = dClamp(dAbs(w)/6000.0,0.0,1.0)
     let tint = regen ? pal.accentRegen : col
-    let flow = regen ? pal.accentRegen : (signed < -0.024 ? rgba(187.0,164.0,255.0) : col)
+    let flow = regen ? pal.accentRegen : (signed < -0.010 ? rgba(187.0,164.0,255.0) : col)
     let shift = ctx.signals.hasVehicleGear && !ctx.fx.didSnap ? dClamp(ctx.fx.gearShiftElapsedSec/0.53333333,0.0,1.0) : 1.0
     let trip = formatSingleMetric(kind:MetricKind.tripDistance,ctx:ctx,pal:pal)
     let avg = formatSingleMetric(kind:MetricKind.avgSpeed,ctx:ctx,pal:pal)

@@ -1,10 +1,12 @@
 # NinebotDash · 夜行列车
 
-**NIGHTLINE G 4.0.0**　九号 5 英寸投屏主题，848 × 480。六档角色随换挡切换，光效跟随纵向 G 值变化。英文仪表支持简化路线导航，速度和功率满刻度为 85 km/h 和 6000 W。
+**NIGHTLINE G 4.1.0**　九号 5 英寸投屏主题，848 × 480。六档角色随换挡切换，光效跟随纵向 G 值变化。英文仪表支持简化路线导航，速度和功率满刻度为 85 km/h 和 6000 W。
 
-[安装方法](#安装方法) · [离线安装包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.0.0.ndtheme) · [六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4) · [制作新主题](docs/guide.md)
+[安装方法](#安装方法) · [离线安装包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.1.0.ndtheme) · [六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4) · [制作新主题](docs/guide.md)
 
 ## NIGHTLINE G
+
+4.1 调整了纵向 G 光效。估算值的绝对值超过 0.01 G 后开始增强，0.15 G 达到满强度。峰值保持 300 毫秒后渐弱，停车或断开车辆连接时清零。G 数字沿用原来的计算方式。下方配图和视频来自 4.0。
 
 六张图来自同一套主题的模拟骑行，点击可查看原图。
 
@@ -49,7 +51,7 @@ https://github.com/alery315/ninebot-dash-themes
 
 当前合集只有一套主题，NinebotDash 1.7.1 会直接拉取 NIGHTLINE G。以后添加其他主题后，同一地址会列出各主题目录。需要指定这一套时，子目录填 `themes/nightline_g_vivid`。
 
-网络不稳时，可下载 [NIGHTLINE G 4.0.0 离线包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.0.0.ndtheme)，从 App 的本地文件入口导入。GitHub 的 **Download ZIP** 包含源码、工具和视频，超出单主题容量限制。本地包和 Git 版可能在主题页各显示一份。
+网络不稳时，可下载 [NIGHTLINE G 4.1.0 离线包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.1.0.ndtheme)，从 App 的本地文件入口导入。GitHub 的 **Download ZIP** 包含源码、工具和视频，超出单主题容量限制。本地包和 Git 版可能在主题页各显示一份。
 
 ## 增加一套主题
 
