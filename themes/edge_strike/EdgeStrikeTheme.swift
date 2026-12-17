@@ -129,16 +129,45 @@ private func label(_ c:DashCanvas,_ word:String,_ x:Double,_ y:Double,_ size:Dou
 private func flare(_ c:DashCanvas,_ x:Double,_ y:Double,_ r:Double,_ col:DashColor,_ a:Double) {
     c.drawRadialGlow(cx:x,cy:y,radius:r,innerColor:withAlpha(col,a),outerColor:withAlpha(col,0.0))
 }
+// Keep the optics anchored to each visor, independent of the energy ribbons.
+private func helmet(_ c:DashCanvas,_ unit:String,_ pulse:Double,_ drive:Double,_ load:Double) {
+    let hornet = unit == "0"
+    let falcon = unit == "1"
+    let side = unit == "2"
+    let cx = hornet ? 299.0 : (falcon ? 333.0 : (side ? 457.0 : 475.0))
+    let cy = hornet ? 165.0 : (falcon ? 122.0 : (side ? 122.0 : 175.0))
+    let w = hornet ? 90.0 : (falcon ? 90.0 : (side ? 106.0 : 110.0))
+    let h = hornet ? 94.0 : (falcon ? 92.0 : (side ? 104.0 : 112.0))
+    let lift = 1.4*drive-0.65*pulse
+    c.drawImage(name:"helm"+unit,cx:cx,cy:cy+lift,width:w,height:h)
+    let hue = hornet ? rgba(24.0,242.0,255.0) : (falcon ? rgba(47.0,177.0,255.0) : (side ? rgba(255.0,53.0,234.0) : rgba(255.0,32.0,22.0)))
+    let energy = dMin(1.0,0.26+0.23*pulse+0.40*drive+0.17*load)
+    let y = cy+lift+(hornet ? 7.4 : (falcon ? 7.0 : (side ? 3.5 : 5.2)))
+    for j in 0..<2 {
+        if !side || j == 0 {
+            let sign = j == 0 ? -1.0 : 1.0
+            let x = cx+sign*(hornet ? 11.4 : (falcon ? 11.8 : (side ? 14.8 : 14.0)))
+            let dx = side ? 7.2 : sign*5.0
+            let dy = side ? 2.7 : 2.5
+            flare(c,x,y,8.0+5.0*drive,hue,energy*0.84)
+            c.drawLine(x1:x-dx,y1:y+dy,x2:x+dx,y2:y-dy,color:withAlpha(hue,energy),width:2.7)
+            c.drawLine(x1:x-dx*0.61,y1:y+dy*0.61,x2:x+dx*0.61,y2:y-dy*0.61,color:withAlpha(railPalette.textPrimary,energy),width:1.15)
+            if drive > 0.3 {
+                c.drawLine(x1:x,y1:y,x2:x+sign*drive*22.0,y2:y-0.8,color:withAlpha(hue,(drive-0.3)*0.55),width:1.0)
+            }
+        }
+    }
+}
+
 private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ phase:Double,_ load:Double,_ force:Double,_ intro:Double,_ reverse:Bool) {
     let pulse = 0.5+0.5*dSin(t*2.8)
-    let shine = 0.22+0.27*pulse+0.5*load
     let kick = dMax(force,intro)
     let drive = dMin(1.0,0.55*load+0.75*kick)
     let white = railPalette.textPrimary
     let a = reverse ? 1.0-phase : phase
+    helmet(c,unit,pulse,drive,load)
     flare(c,735.0,70.0,224.0,col,0.07+0.06*pulse)
     if unit == "0" {
-        flare(c,301.0,188.0,22.0,rgba(64.0,241.0,255.0),shine)
         for j in 0..<22 {
             let i = toDouble(j)
             let f = dRem(a+i*0.618,1.0)
@@ -167,7 +196,6 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
             c.strokePath(path:path,color:withAlpha(col,0.08+0.66*drive*dMax(0.0,1.0-dAbs(a*8.0-toDouble(j)-1.0))),lineWidth:1.7)
         }
     } else if unit == "1" {
-        flare(c,333.0,142.0,19.0,col,shine)
         for j in 0..<2 {
             let side = j == 0 ? -1.0 : 1.0
             let x = 333.0+side*128.0
@@ -225,8 +253,6 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
         }
         for j in 0..<2 {
             let h = j == 0 ? -1.0 : 1.0
-            flare(c,475.0+h*11.0,191.0,17.0,col,shine)
-            c.drawLine(x1:475.0+h*4.0,y1:197.0,x2:475.0+h*16.0,y2:186.0,color:withAlpha(white,shine),width:1.4)
             for n in 0..<8 {
                 let i = toDouble(n)
                 let f = dRem(a+0.132*i,1.0)
@@ -238,7 +264,6 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
         let radius = 157.0+68.0*a
         c.drawArc(cx:479.0,cy:168.0,radius:radius,startDeg:172.0,endDeg:372.0,color:withAlpha(sun,0.65*drive*dSin(a*3.14159)),lineWidth:2.0)
     } else {
-        flare(c,441.0,141.0,22.0,col,shine)
         flare(c,54.0,82.0,64.0,col,0.38+0.61*drive)
         for j in 0..<21 {
             let i = toDouble(j)
