@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "edge_strike",
+  "name": "EDGE STRIKE",
+  "shortTag": "EDGE",
+  "subtitle": "Four mechs / Reactive G / 85 km/h / 6000 W",
+  "description": "E Hornet, D Falcon, S Eclipse, X1 Shard. Four layouts with reactive energy effects and simplified turn guidance. Unknown gears use the Hornet layout with the reported gear label.",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.1",
+  "author": "Trailblazer",
+  "license": "UNLICENSED",
+  "appearance": "dark",
+  "brands": [
+    "ninebot"
+  ],
+  "screens": [
+    "5inch"
+  ],
+  "tags": [
+    "scifi",
+    "navigation"
+  ],
+  "entryFile": "EdgeStrikeTheme.swift",
+  "entry": "drawEdgeStrikeTheme",
+  "assets": [
+    "assets/unit0.png",
+    "assets/unit1.png",
+    "assets/unit2.png",
+    "assets/unit3.png"
+  ],
+  "capabilities": {
+    "reactive": true,
+    "navigation": true,
+    "mapBackdrop": false,
+    "continuousDynamic": true,
+    "fullScreenMap": false,
+    "requiresNinebotBLE": false,
+    "usesGear": true,
+    "nitroOpaqueTakeover": false,
+    "customWallpaper": false
+  },
+  "preview": "preview.jpg"
+}

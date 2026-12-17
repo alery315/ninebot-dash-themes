@@ -1,10 +1,25 @@
-# NinebotDash · 夜行列车
+# NinebotDash · 5 英寸投屏主题合集
 
-**NIGHTLINE G 4.1.0**　九号 5 英寸投屏主题，848 × 480。六档角色随换挡切换，光效跟随纵向 G 值变化。英文仪表支持简化路线导航，速度和功率满刻度为 85 km/h 和 6000 W。
+两套主题适配 848 × 480 仪表，采用英文读数。速度和功率满刻度为 85 km/h 和 6000 W，刻度只影响画面比例。
 
-[安装方法](#安装方法) · [离线安装包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.1.0.ndtheme) · [六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4) · [制作新主题](docs/guide.md)
+[安装方法](#安装方法) · [制作新主题](docs/guide.md)
+
+| 主题 | Git 导入子目录 | 离线安装包 |
+| --- | --- | --- |
+| [NIGHTLINE G](#nightline-g) · 六档角色 | `themes/nightline_g_vivid` | [4.1.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.1.0.ndtheme) |
+| [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.0.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.0.0.ndtheme) |
+
+## EDGE STRIKE
+
+E 档黄蜂撑地起跑，D 档游隼展翼，S 档蚀日与红色速度环联动，X1 档裂晶沿高踢轨迹释放碎片。导航时四档共用左侧转向和车速区。其他档位沿用黄蜂布局，档位标识以车辆上报为准。
+
+![EDGE STRIKE 四档模拟骑行](examples/edge_strike/Lineup.jpg)
+
+[32 秒四档动效视频](examples/edge_strike/EDGE-STRIKE.mp4) · [Swift 绘制代码](themes/edge_strike/EdgeStrikeTheme.swift)
 
 ## NIGHTLINE G
+
+[六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4)
 
 4.1 调整了纵向 G 光效。估算值的绝对值超过 0.01 G 后开始增强，0.15 G 达到满强度。峰值保持 300 毫秒后渐弱，停车或断开车辆连接时清零。G 数字沿用原来的计算方式。下方配图和视频来自 4.0。
 
@@ -49,9 +64,9 @@
 https://github.com/alery315/ninebot-dash-themes
 ```
 
-当前合集只有一套主题，NinebotDash 1.7.1 会直接拉取 NIGHTLINE G。以后添加其他主题后，同一地址会列出各主题目录。需要指定这一套时，子目录填 `themes/nightline_g_vivid`。
+留空子目录可从合集选择主题。只安装机甲时，子目录填 `themes/edge_strike`。只安装夜行列车时填 `themes/nightline_g_vivid`。
 
-网络不稳时，可下载 [NIGHTLINE G 4.1.0 离线包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.1.0.ndtheme)，从 App 的本地文件入口导入。GitHub 的 **Download ZIP** 包含源码、工具和视频，超出单主题容量限制。本地包和 Git 版可能在主题页各显示一份。
+网络不稳时，可下载页首对应的离线安装包，从 App 的本地文件入口导入。GitHub 的 **Download ZIP** 包含源码、工具和视频，超出单主题容量限制。本地包和 Git 版可能在主题页各显示一份。
 
 ## 增加一套主题
 
@@ -67,6 +82,6 @@ python3 tools/theme.py check
 
 ## 来源
 
-非官方同人作品。角色与原画相关权利归《崩坏：星穹铁道》及相应权利人所有。演示使用模拟数据，未覆盖全部实车状态。主题保留清单中的 `UNLICENSED` 标识。
+EDGE STRIKE 使用 AI 辅助生成的原创机甲插画。NIGHTLINE G 为非官方同人作品，角色与原画相关权利归《崩坏：星穹铁道》及相应权利人所有。演示使用模拟数据，未覆盖全部实车状态。主题保留清单中的 `UNLICENSED` 标识。
 
 上游项目为 Fancy（zyfzsi）的 [NinebotDash v1.7.1](https://github.com/zyfzsi/NinebotDash/tree/v1.7.1)。[打包工具](vendor/ninebotdash/theme_pkg.py) 按上游原样保留，随附 [LICENSE](vendor/ninebotdash/LICENSE) 和 [NOTICE](vendor/ninebotdash/NOTICE)。
