@@ -6,7 +6,7 @@
 
 | 主题 | Git 导入子目录 | 离线安装包 |
 | --- | --- | --- |
-| [NIGHTLINE G](#nightline-g) · 六档角色 | `themes/nightline_g_vivid` | [4.2.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.2.0.ndtheme) |
+| [NIGHTLINE G](#nightline-g) · 四位角色 | `themes/nightline_g_vivid` | [5.0.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v5.0.0.ndtheme) |
 | [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.3.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.3.0.ndtheme) |
 
 ## EDGE STRIKE
@@ -23,38 +23,20 @@ E 档黄蜂撑地起跑，D 档游隼展翼，S 档蚀日与红色速度环联�
 
 ## NIGHTLINE G
 
-[六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4)
+**5.0.0** 将 36 张完整动作帧改为 4 张人物底图、8 张眼皮贴图和代码绘制的发丝。安装包从 9.34 MiB 缩至 1.66 MiB，贴图解码占用从 23.8 MiB 降至 5.57 MiB。
 
-4.1 调整了纵向 G 光效。估算值的绝对值超过 0.01 G 后开始增强，0.15 G 达到满强度。峰值保持 300 毫秒后渐弱，停车或断开车辆连接时清零。G 数字沿用原来的计算方式。
+| 车辆档位 | 角色 | 配色 |
+| --- | --- | --- |
+| A / E | [Kafka](examples/nightline_g_vivid/gear-e.jpg) | 玫红 |
+| D | [Xuan Quan](examples/nightline_g_vivid/gear-d.jpg) | 翠绿 |
+| S | [Firefly](examples/nightline_g_vivid/gear-s.jpg) | 青蓝 |
+| X1 / X2 | [Berta III](examples/nightline_g_vivid/gear-x1.jpg) | 紫罗兰 |
 
-六张图来自同一套主题的模拟骑行，点击可查看原图。
+![四位角色模拟骑行](examples/nightline_g_vivid/Lineup.jpg)
 
-<table>
-  <tr>
-    <th width="50%" align="center">A · Kafka　玫红</th>
-    <th width="50%" align="center">E · Hearthlorn　冰蓝</th>
-  </tr>
-  <tr>
-    <td width="50%"><a href="themes/nightline_g_vivid/preview.jpg"><img src="themes/nightline_g_vivid/preview.jpg" alt="A 档 Kafka · 玫红仪表预览" width="100%"></a></td>
-    <td width="50%"><a href="examples/nightline_g_vivid/gear-e.jpg"><img src="examples/nightline_g_vivid/gear-e.jpg" alt="E 档 Hearthlorn · 冰蓝仪表预览" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">D · Xuan Quan　翠绿</th>
-    <th width="50%" align="center">S · Firefly　青蓝</th>
-  </tr>
-  <tr>
-    <td width="50%"><a href="examples/nightline_g_vivid/gear-d.jpg"><img src="examples/nightline_g_vivid/gear-d.jpg" alt="D 档 Xuan Quan · 翠绿仪表预览" width="100%"></a></td>
-    <td width="50%"><a href="examples/nightline_g_vivid/gear-s.jpg"><img src="examples/nightline_g_vivid/gear-s.jpg" alt="S 档 Firefly · 青蓝仪表预览" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">X1 · Berta III　紫罗兰</th>
-    <th width="50%" align="center">X2 · Obsidian　绯红</th>
-  </tr>
-  <tr>
-    <td width="50%"><a href="examples/nightline_g_vivid/gear-x1.jpg"><img src="examples/nightline_g_vivid/gear-x1.jpg" alt="X1 档 Berta III · 紫罗兰仪表预览" width="100%"></a></td>
-    <td width="50%"><a href="examples/nightline_g_vivid/gear-x2.jpg"><img src="examples/nightline_g_vivid/gear-x2.jpg" alt="X2 档 Obsidian · 绯红仪表预览" width="100%"></a></td>
-  </tr>
-</table>
+同组档位共用角色和配色，仪表显示车辆上报的档位。可对照 [A 档](themes/nightline_g_vivid/preview.jpg)、[X2 档](examples/nightline_g_vivid/gear-x2.jpg) 和 [32 秒换挡视频](examples/nightline_g_vivid/Nightline-G.mp4)。
+
+光效在纵向 G 估算值的绝对值超过 0.01 G 后开始增强，0.15 G 达到满强度。峰值保持 300 毫秒后渐弱。眨眼和呼吸独立计时。
 
 实际可用档位取决于车辆，档位未知时显示 Kafka。速度和功率超出满刻度时保留实际数字。刻度不改变车辆设置。纵向 G 是估算值，负功率触发薄荷色回收光。`AIR` 表示室外气温，`BMS` 表示当前电池数据来源。系统顶栏和右上浮窗由原车叠加。
 

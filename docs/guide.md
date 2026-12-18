@@ -1,6 +1,6 @@
 # 从一张立绘到可安装的投屏主题
 
-用 `lunar_ride` 演示如何从 [NIGHTLINE G 4.0](../themes/nightline_g_vivid) 分出一套独立主题。所有命令在仓库根目录运行。新主题先在本机试，最后一步才推送到公开仓库。
+用 `lunar_ride` 演示如何从 [NIGHTLINE G 5.0](../themes/nightline_g_vivid) 分出一套独立主题。所有命令在仓库根目录运行。新主题先在本机试，最后一步才推送到公开仓库。
 
 ## 1　选起点
 
@@ -15,13 +15,13 @@ python3 tools/theme.py check
 
 校验和打包只用 Python 3 标准库。写入远端需要自己的 GitHub 推送权限。已配置 SSH 时，克隆也可以用 `git@github.com:alery315/ninebot-dash-themes.git`。
 
-**想要两套并存**，用新的 ID。工具会复制全套六档资源，更新清单、Swift 文件名、入口函数、注释和运行时的 `themeKey`。刚建好的副本仍然使用原画和界面，直到换掉相应内容。
+**想要两套并存**，用新的 ID。工具会复制四套角色资源，更新清单、Swift 文件名、入口函数、注释和运行时的 `themeKey`。刚建好的副本仍然使用原画和界面，直到换掉相应内容。
 
 ```bash
 python3 tools/theme.py new lunar_ride "LUNAR RIDE"
 ```
 
-**想更新已有主题**，保留目录、ID 和入口，直接修改原文件，在打包前递增 `theme.json` 的 `version`。例如从 `4.0.0` 升到 `4.0.1`。旧包会保留。
+**想更新已有主题**，保留目录、ID 和入口，直接修改原文件，在打包前递增 `theme.json` 的 `version`。例如从 `5.0.0` 升到 `5.0.1`。旧包会保留。
 
 **想从空白仪表起步**，用上游脚手架代替复制。以下命令只在没有同名目录时执行。脚手架会生成自己的默认资料，记得按实际屏幕、作者和功能修改。
 
@@ -45,33 +45,30 @@ python3 vendor/ninebotdash/theme_pkg.py init themes/minimal_arc --id minimal_arc
 | --- | --- |
 | ![普通骑行](../themes/nightline_g_vivid/preview.jpg) | ![导航中](../examples/nightline_g_vivid/navigation.jpg) |
 
-## 3　给六个档位换人物
+## 3　给四套角色换素材
 
-在 `themes/lunar_ride/LunarRideTheme.swift` 搜索函数名。换角色时先完成一档，锁定脸和眼睛的位置，再处理其余五档。
+在 `themes/lunar_ride/LunarRideTheme.swift` 中，`nightPassenger` 把六个档位映射到四个素材编号。编号沿用旧版，保留原文件名即可。未知档位使用 Kafka，仪表仍按车辆数据绘制档位标识。
 
-| 档位 | 编号 | 初始角色 | 对应的背景、动作和眼皮文件 |
+| 档位 | 编号 | 角色 | 背景、人物与两张眼皮 |
 | --- | --- | --- | --- |
-| A 或未知 | 0 | Kafka | `sky0.png`、`actor0f0.png` 至 `actor0f5.png`、`lid0f1.png` 和 `lid0f2.png` |
-| E | 1 | Hearthlorn | `sky1`、`actor1f0…5`、`lid1f1…2` |
-| D | 2 | Xuan Quan | `sky2`、`actor2f0…5`、`lid2f1…2` |
-| S | 3 | Firefly | `sky3`、`actor3f0…5`、`lid3f1…2` |
-| X1 | 4 | Berta III | `sky4`、`actor4f0…5`、`lid4f1…2` |
-| X2 | 5 | Obsidian | `sky5`、`actor5f0…5`、`lid5f1…2` |
+| A / E | 0 | Kafka | `sky0`、`body0`、`lid0f1`、`lid0f2` |
+| D | 2 | Xuan Quan | `sky2`、`body2`、`lid2f1`、`lid2f2` |
+| S | 3 | Firefly | `sky3`、`body3`、`lid3f1`、`lid3f2` |
+| X1 / X2 | 4 | Berta III | `sky4`、`body4`、`lid4f1`、`lid4f2` |
 
-1. 用自己的素材或有权使用的素材。将头发、衣摆与脸分层。先导出一张 **366 × 389** 的透明 PNG。人物绘制中心是 `(476, 250 + pos)`，画面尺寸为 388 × 412。
-2. 保持眼睛、肩部和画布原点稳定，沿风向制作六个姿态，从左偏到右偏。动作帧由 `wind` 选取，会来回播放。先看极端姿态，再补中间帧，避免头部跳动。
-3. 单独制作两张 **204 × 110** 的局部覆盖图，`f1` 是半闭眼，`f2` 是闭眼。底色要遮住原来的睁眼，边缘和原脸衔接。绘制中心是 `(447, 187 + pos + fix)`。第 0 档用了独立的 `fix` 修正，换脸后先检查这里。
-4. 导出一张 **344 × 195** 背景图，铺满整屏。换色还要改 `ribbonColor`。`engraving.png` 是通用叠层，`express.png` 是底部列车。
-5. 在 `nightPassenger` 调整档位到编号的映射，在 `nightName` 改显示名。第 0 档还有专属粒子位置，搜索 `rider == "0"` 检查。长名字要用实图检查字距。
-6. 同名替换无需改路径。增删或重命名时，同步更新 `theme.json` 的 `assets` 和 Swift 中的 `drawImage`。清单写 `assets/sky0.png`，代码用 `sky0`。
+1. 使用有权使用的素材。每人导出一张 366 × 389 的透明 PNG 底图，预留会飘动的发丝。绘制中心为 `(476, 250 + pos)`，显示尺寸为 388 × 412。
+2. 以人物显示框左上角为原点，截取从 (63, 88) 开始的 204 × 110 区域制作透明眼皮层。f1 半闭，f2 闭合，覆盖原睁眼区域。眼皮跟随底图一起呼吸。
+3. 在 `nightHair` 中为新角色调整平移和缩放。用 `hairLock` 定义发根、两个控制点、发梢、宽度和颜色。固定发根，让 `lead` 和 `lag` 驱动不同发梢。Kafka 的后发先画，前发在底图之后画。换人时先去掉旧发丝，再按新轮廓逐束添加。
+4. 每人使用一张 344 × 195 背景。同步修改 `nightName`、`ribbonColor` 和 `silk`。共用的 `engraving.png` 是仪表叠层，`express.png` 是列车。
+5. 增删文件后同步更新 `theme.json` 的 `assets` 和 Swift 中的 `drawImage`。清单写 `assets/body0.png`，代码用 `body0`。
 
-![六个档位的配色与人物](../examples/nightline_g_vivid/Lineup.jpg)
+![四套角色](../examples/nightline_g_vivid/Lineup.jpg)
 
-> 56 张贴图已占 **23.8 / 24 MiB** 解码预算。每张约占「宽 × 高 × 4」字节。超过时优先减小人物帧的像素尺寸或减少帧数。只调低 PNG 文件体积不会减少解码占用。保留 6 帧最省改动，改变帧数时要改 `pose` 的取值范围。
+5.0 的 18 张贴图解码后占 5.57 MiB，上限为 24 MiB。每张约占「宽 × 高 × 4」字节。
 
 ## 4　调数据和光效
 
-在 [主绘制函数](../themes/nightline_g_vivid/NightlineTheme.swift#L338) 里搜索下表片段。先试一处，预览结果满意后再改下一处。
+在 [主绘制函数](../themes/nightline_g_vivid/NightlineTheme.swift#L378) 里搜索下表片段。先试一处，预览结果满意后再改下一处。
 
 | 要调整的内容 | 位置与做法 |
 | --- | --- |
@@ -165,7 +162,7 @@ git push origin main
 | 本地能装，Git 导入缺素材 | 检查 `assets` 的完整路径和大小写。Git 按清单读取，务必提交每张图片 |
 | App 报超限 | 看 `check` 的解码内存和报错路径。确认选的是单主题文件而非 GitHub 整仓 ZIP |
 | 同一版本内容不同 | 在 `theme.json` 中提升版本，重新打包，保留旧包 |
-| 换人物后眨眼错位 | 检查六张姿态的人脸锚点和半闭、闭眼覆盖图，最后检查第 0 档的 `fix` |
+| 换人物后眨眼错位 | 检查底图和两张眼皮的锚点、缩放与呼吸偏移是否一致 |
 | 仪表 G 值不动 | 确认车辆 BLE 速度可用，速度在变化。停车或匀速时光效会收敛，不能用静态封面判断联动 |
 
 参考 [上游合集规范](https://github.com/zyfzsi/NinebotDash/blob/v1.7.1/docs/HOT_THEME_REPO_SPEC.md) 和 [Android 1.7.1 导入实现](https://github.com/zyfzsi/NinebotDash/blob/v1.7.1/AndroidApp/core/src/main/kotlin/com/zyfzsi/ninebotdash/core/hottheme/ThemeRegistryClient.kt)。这个仓库可以直接导入。NIGHTLINE G 的市场收录进度见 [NinebotDash-Themes 投稿 PR #13](https://github.com/zyfzsi/NinebotDash-Themes/pull/13)。

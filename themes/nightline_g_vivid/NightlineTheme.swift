@@ -36,23 +36,86 @@ private func railStar(_ c: DashCanvas, _ x: Double, _ y: Double, _ r: Double, _ 
     c.fillPath(path:p, color:tint)
 }
 
+// Keep the reported gear for the HUD. Only the artwork is shared.
 private func nightPassenger(_ gear:String) -> String {
-    if gear == "E" { return "1" }
     if gear == "D" { return "2" }
     if gear == "S" { return "3" }
-    if gear == "X1" || gear == "x1" { return "4" }
-    if gear == "X2" || gear == "x2" { return "5" }
+    if gear == "X1" || gear == "x1" || gear == "X2" || gear == "x2" { return "4" }
     return "0"
 }
 
 private func nightName(_ id:String) -> String {
-    if id == "1" { return "HEARTHLORN" }
     if id == "2" { return "XUAN QUAN" }
     if id == "3" { return "FIREFLY" }
     if id == "4" { return "BERTA III" }
-    if id == "5" { return "OBSIDIAN" }
     return "KAFKA"
 }
+
+// Fixed roots and animated tips. Two tangent-matched quadratics per side.
+private func hairLock(_ c:DashCanvas,_ x:Double,_ y:Double,_ ax:Double,_ ay:Double,_ bx:Double,_ by:Double,_ ex:Double,_ ey:Double,_ w:Double,_ shade:DashColor) {
+    let p = DashPath()
+    let a = x*0.25+ax*0.75
+    let b = y*0.25+ay*0.75
+    let u = ex*0.25+bx*0.75
+    let v = ey*0.25+by*0.75
+    let midX = (a+u)*0.5
+    let midY = (b+v)*0.5
+    p.moveTo(x,y)
+    p.quadTo(a,b,midX,midY)
+    p.quadTo(u,v,ex,ey)
+    p.quadTo(u+w,v+w*0.50,midX+w,midY+w*0.63)
+    p.quadTo(a+w,b+w*0.76,x,y)
+    p.close()
+    c.fillPath(path:p,color:shade)
+    c.strokePath(path:p,color:rgba(46.0,13.0,53.0,0.30),lineWidth:0.55)
+}
+
+private func nightHair(_ c:DashCanvas,_ rider:String,_ behind:Bool,_ wind:Double,_ air:Double,_ offset:Double) {
+    c.save()
+    c.translate(dx:282.0,dy:44.0+offset)
+    let lead = 0.83*wind+0.17*dSin(air+0.53)
+    let lag = 0.79*wind+0.21*dSin(air-0.67)
+    if rider == "0" {
+        c.translate(dx:7.0,dy:-20.0)
+        c.scale(sx:0.358,sy:0.358)
+        let u = 23.0*lead+6.0*dSin(2.0*air+0.8)
+        let v = 24.0*lag
+        if behind {
+            hairLock(c,638.0,505.0,755.0,490.0,996.0+u,638.0,1048.0,457.0+u,32.0,rgba(60.0,23.0,60.0,0.54))
+            hairLock(c,663.0,502.0,857.0,501.0,974.0+v*0.8,632.0,1045.0,481.0+v,8.0,rgba(167.0,69.0,121.0,0.7))
+            hairLock(c,654.0,534.0,771.0,481.0,936.0-u,583.0,1049.0,443.0+u,4.0,rgba(225.0,123.0,162.0,0.63))
+            hairLock(c,186.0,367.0,145.0,540.0,284.0+v,626.0,112.0,720.0+v,-17.0,rgba(88.0,35.0,65.0))
+        } else {
+            hairLock(c,579.0,327.0,661.0,366.0,656.0+u,502.0,590.0+u*0.52,547.0,9.0,rgba(52.0,19.0,40.0))
+            hairLock(c,183.0,271.0,147.0,403.0,73.0+v,502.0,178.0-v*0.25,601.0,-9.0,rgba(65.0,20.0,50.0))
+            hairLock(c,212.0,223.0,51.0,426.0,129.0+u,548.0,198.0,590.0+u*0.5,6.0,rgba(72.0,20.0,43.0))
+            hairLock(c,635.0,492.0,771.0,421.0+u,878.0-u*0.6,572.0+u,949.0+u,528.0+u*0.7,-7.0,rgba(154.0,71.0,125.0))
+            hairLock(c,679.0,498.0,797.0,434.0+v,792.0+v,582.0+v,904.0,551.0+v,3.0,rgba(243.0,145.0,179.0))
+            hairLock(c,252.0,516.0,375.0,631.0,270.0+v,772.0,212.0+v*0.68,838.0,10.0,rgba(80.0,33.0,61.0))
+            hairLock(c,492.0,557.0,421.0,692.0,302.0+u,699.0+u,234.0+u,706.0+u,5.0,rgba(89.0,30.0,57.0))
+        }
+    } else if rider == "2" {
+        c.translate(dx:-17.340,dy:-90.620)
+        c.scale(sx:0.77,sy:0.77)
+        hairLock(c,187.0,163.0,240.0,198.0,228.0+6.25*lead,290.0,190.0+9.75*lead,322.0-2.25*lead,3.0,rgba(250.0,231.0,182.0))
+        hairLock(c,300.0,198.0,347.0,247.0,298.0+6.25*lag,363.0,359.0+9.75*lag,409.0-2.25*lag,-3.75,rgba(249.0,229.0,194.0))
+        hairLock(c,139.0,223.0,94.0,264.0,79.0+6.25*wind,304.0,95.0+9.75*wind,378.0-2.25*wind,-3.0,rgba(246.0,237.0,217.0))
+    } else if rider == "3" {
+        c.translate(dx:-9.478,dy:-136.888)
+        c.scale(sx:0.766,sy:0.766)
+        hairLock(c,175.0,249.0,97.0,355.0,199.0+6.25*lead,487.0,87.0+9.75*lead,522.0-2.25*lead,-5.25,rgba(196.0,193.0,233.0))
+        hairLock(c,243.0,204.0,325.0,244.0,401.0+6.25*lag,304.0,345.0+9.75*lag,363.0-2.25*lag,3.75,rgba(238.0,230.0,255.0))
+        hairLock(c,254.0,264.0,278.0,298.0,269.0+6.25*wind,360.0,222.0+9.75*wind,415.0-2.25*wind,2.25,rgba(203.0,191.0,224.0))
+    } else if rider == "4" {
+        c.translate(dx:-87.304,dy:-94.320)
+        c.scale(sx:0.772,sy:0.772)
+        hairLock(c,329.0,167.0,380.0,224.0,340.0+6.25*lead,286.0,383.0+9.75*lead,369.0-2.25*lead,3.0,rgba(120.0,104.0,175.0))
+        hairLock(c,301.0,203.0,220.0,333.0,344.0+6.25*lag,457.0,260.0+9.75*lag,492.0-2.25*lag,-6.0,rgba(135.0,141.0,203.0))
+        hairLock(c,396.0,164.0,430.0,151.0,493.0+6.25*wind,302.0,541.0+9.75*wind,281.0-2.25*wind,3.75,rgba(171.0,184.0,243.0))
+    }
+    c.restore()
+}
+
 private func nightDuration(_ value:Double) -> String {
     let raw = dMax(0.0,value)
     let seconds = raw - dRem(raw,1.0)
@@ -76,11 +139,9 @@ private func nightStat(_ c:DashCanvas, _ x:Double, _ y:Double, _ key:String, _ n
 }
 
 private func ribbonColor(_ gear: String) -> DashColor {
-    if gear == "E" { return rgba(167.0,212.0,255.0) }
     if gear == "D" { return rgba(109.0,229.0,205.0) }
     if gear == "S" { return rgba(109.0,237.0,255.0) }
     if gear == "X1" || gear == "x1" { return rgba(188.0,155.0,255.0) }
-    if gear == "X2" || gear == "x2" { return rgba(255.0,101.0,126.0) }
     return rgba(255.0,120.0,180.0)
 }
 
@@ -102,14 +163,6 @@ private func silk(_ c: DashCanvas, _ gear: String, _ col: DashColor, _ t: Double
             wing.quadTo(207.0+25.0*side,300.0,207.0,300.0)
             c.fillPath(path:wing,color:withAlpha(col,0.16))
             c.strokePath(path:wing,color:fade,lineWidth:1.4)
-        }
-    } else if gear == "E" {
-        c.drawArc(cx:207.0,cy:297.0,radius:35.0,startDeg:0.0,endDeg:360.0,color:fade,lineWidth:1.5)
-        c.drawArc(cx:207.0,cy:297.0,radius:46.0,startDeg:0.0,endDeg:360.0,color:fade,lineWidth:1.5)
-        for i in 0..<24 {
-            let a = phase*0.28+toDouble(i)*0.2617994+(1.0-k)*2.3
-            let r = i % 3 == 0 ? 37.0 : 41.0
-            c.drawLine(x1:207.0+r*dCos(a),y1:297.0+r*dSin(a),x2:207.0+46.0*dCos(a),y2:297.0+46.0*dSin(a),color:col,width:1.6)
         }
     } else if gear == "D" {
         for i in 0..<6 {
@@ -135,19 +188,6 @@ private func silk(_ c: DashCanvas, _ gear: String, _ col: DashColor, _ t: Double
             let y = 297.0+sign*18.0*dSin(a)-15.0*dCos(a)
             c.drawRadialGlow(cx:x,cy:y,radius:21.0,innerColor:col,outerColor:withAlpha(col,0.0))
             railStar(c,x,y,10.0,pal.textPrimary)
-        }
-    } else if gear == "X2" || gear == "x2" {
-        for i in 0..<6 {
-            let a = t*0.13+toDouble(i)*1.04719755
-            let r = 54.0+3.0*dSin(t*1.5)+(1.0-k)*71.0
-            let crystal = DashPath()
-            crystal.moveTo(207.0,297.0)
-            crystal.lineTo(207.0+29.0*dCos(a-0.44),297.0+29.0*dSin(a-0.44))
-            crystal.lineTo(207.0+r*dCos(a),297.0+r*dSin(a))
-            crystal.lineTo(207.0+29.0*dCos(a+0.44),297.0+29.0*dSin(a+0.44))
-            crystal.close()
-            c.fillPath(path:crystal,color:withAlpha(col,0.19))
-            c.strokePath(path:crystal,color:fade,lineWidth:1.4)
         }
     } else {
         for i in 0..<5 {
@@ -382,7 +422,8 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
     let gold = rgba(233.0,204.0,150.0)
     let mute = rgba(190.0,189.0,209.0)
     let gear = ctx.signals.hasVehicleGear ? ctx.fx.activeGearLabel : ""
-    let col = ribbonColor(gear)
+    let style = gear == "X2" || gear == "x2" ? "X1" : gear
+    let col = ribbonColor(style)
     let t = ctx.now
     let nav = ctx.signals.isNavActive
     let speed = direct ? dashboardSpeedText(s) : "--"
@@ -402,7 +443,6 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
     canvas.scale(sx:ctx.screen.width/848.0,sy:ctx.screen.height/480.0)
     let rider = nightPassenger(gear)
     let lastRider = nightPassenger(ctx.fx.previousGearLabel)
-    // Colored sky and high resolution scales are separate so no actor frames are dropped.
     canvas.drawImage(name:"sky"+rider,cx:424.0,cy:240.0,width:848.0,height:480.0)
     if shift < 1.0 && lastRider != rider {
         let blend = shift*shift*(3.0-2.0*shift)
@@ -430,17 +470,17 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
         railStar(canvas,sparkX,sparkY,4.0,white)
     }
     let wind = dClamp(dSin(air)*(0.9-0.35*force)+0.57*intensity*signG,-1.0,1.0)
-    let pose = fmt0(toDouble(roundInt(2.5+2.49*wind)))
     let breath = 1.85*dSin(t*1.78)
     let approach = (1.0-shift)*(1.0-shift)*10.0
     let pos = breath+approach
-    canvas.drawImage(name:"actor"+rider+"f"+pose,cx:476.0,cy:250.0+pos,width:388.0,height:412.0)
+    if rider == "0" { nightHair(canvas,rider,true,wind,air,pos) }
+    canvas.drawImage(name:"body"+rider,cx:476.0,cy:250.0+pos,width:388.0,height:412.0)
+    nightHair(canvas,rider,false,wind,air,pos)
     let period = dRem(t,8.0)
     let blink = period < 4.0 ? dAbs(period-1.33) : dAbs(period-5.78)
     if blink < 0.17 {
         let eyelid = blink < 0.079 ? "2" : "1"
-        let fix = rider == "0" ? 1.8*wind : 0.0
-        canvas.drawImage(name:"lid"+rider+"f"+eyelid,cx:447.0,cy:187.0+pos+fix,width:204.0,height:110.0)
+        canvas.drawImage(name:"lid"+rider+"f"+eyelid,cx:447.0,cy:187.0+pos,width:204.0,height:110.0)
     }
     fluxMantle(canvas,flow,force,signG,air,rider,pos)
     if rider == "0" {
@@ -456,7 +496,7 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
     }
     canvas.save()
     canvas.translate(dx:265.0,dy:67.0)
-    silk(canvas,gear,col,t,shift,part,regen)
+    silk(canvas,style,col,t,shift,part,regen)
     canvas.restore()
     if shift < 1.0 {
         canvas.drawArc(cx:452.0,cy:246.0,radius:195.0,startDeg:117.0+180.0*shift,endDeg:117.0+333.0*shift,color:withAlpha(white,dSin(shift*3.14159)),lineWidth:4.0)
@@ -523,7 +563,7 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
         }
     }
     if !nav {
-        canvas.drawText(text:nightName(rider),x:126.0,y:77.0,size:rider == "1" ? 13.5 : (rider == "2" ? 15.0 : (strLen(nightName(rider)) >= 8 ? 16.0 : 20.0)),weight:DashFontWeight.bold,color:white,align:DashTextAlign.center,kern:0.45)
+        canvas.drawText(text:nightName(rider),x:126.0,y:77.0,size:rider == "2" ? 15.0 : (strLen(nightName(rider)) >= 8 ? 16.0 : 20.0),weight:DashFontWeight.bold,color:white,align:DashTextAlign.center,kern:0.45)
     }
     if ctx.signals.hasVehicleGear {
         let gs = strLen(gear)>1 ? (nav ? 29.0 : 39.0) : (nav ? 41.0 : 54.0)
