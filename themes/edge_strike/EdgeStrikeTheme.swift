@@ -260,8 +260,9 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
             c.fillPath(path:p,color:withAlpha(col,0.06+0.15*drive))
         }
     } else if unit == "3" {
-        let hot = load >= 0.666666 ? 1.0 : (load >= 0.25 ? 0.53 : 0.12)
-        let sun = load >= 0.666666 && !reverse ? rgba(255.0,222.0,177.0) : col
+        // Keep Eclipse activation at 1500 W and 4000 W.
+        let hot = load >= 0.40 ? 1.0 : (load >= 0.15 ? 0.53 : 0.12)
+        let sun = load >= 0.40 && !reverse ? rgba(255.0,222.0,177.0) : col
         for j in 0..<38 {
             let i = toDouble(j)
             let angle = 2.61+i*0.108
@@ -391,10 +392,10 @@ func drawEdgeStrikeTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: 
     let nav = ctx.signals.isNavActive
     let speed = direct ? dashboardSpeedText(s) : "--"
     // Reference scales only. Never cap the numeric telemetry readouts.
-    let pct = dClamp(v/85.0,0.0,1.0)
+    let pct = dClamp(v/100.0,0.0,1.0)
     let w = s.vehiclePowerWatts ?? 0.0
     let regen = ctx.signals.hasPower && w < 0.0
-    let part = !ctx.signals.hasPower ? 0.0 : dClamp(dAbs(w)/6000.0,0.0,1.0)
+    let part = !ctx.signals.hasPower ? 0.0 : dClamp(dAbs(w)/10000.0,0.0,1.0)
     let tint = regen ? pal.accentRegen : col
     let flow = regen ? pal.accentRegen : (signed < -0.010 ? rgba(187.0,164.0,255.0) : col)
     let shift = ctx.signals.hasVehicleGear && !ctx.fx.didSnap ? dClamp(ctx.fx.gearShiftElapsedSec/0.60,0.0,1.0) : 1.0

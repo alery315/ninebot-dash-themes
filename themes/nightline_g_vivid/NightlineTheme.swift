@@ -387,10 +387,10 @@ func drawNightlineTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: R
     let nav = ctx.signals.isNavActive
     let speed = direct ? dashboardSpeedText(s) : "--"
     // Reference scales only. Never cap the numeric telemetry readouts.
-    let pct = dClamp(v/85.0,0.0,1.0)
+    let pct = dClamp(v/100.0,0.0,1.0)
     let w = s.vehiclePowerWatts ?? 0.0
     let regen = ctx.signals.hasPower && w < 0.0
-    let part = dClamp(dAbs(w)/6000.0,0.0,1.0)
+    let part = dClamp(dAbs(w)/10000.0,0.0,1.0)
     let tint = regen ? pal.accentRegen : col
     let flow = regen ? pal.accentRegen : (signed < -0.010 ? rgba(187.0,164.0,255.0) : col)
     let shift = ctx.signals.hasVehicleGear && !ctx.fx.didSnap ? dClamp(ctx.fx.gearShiftElapsedSec/0.53333333,0.0,1.0) : 1.0

@@ -1,17 +1,17 @@
 # NinebotDash · 5 英寸投屏主题合集
 
-两套主题适配 848 × 480 仪表，采用英文读数。速度和功率满刻度为 85 km/h 和 6000 W，刻度只影响画面比例。
+两套主题适配 848 × 480 仪表，采用英文读数。速度和功率满刻度为 100 km/h 和 10,000 W，超出满刻度时保留实际数字。刻度不改变车辆设置。
 
 [安装方法](#安装方法) · [制作新主题](docs/guide.md)
 
 | 主题 | Git 导入子目录 | 离线安装包 |
 | --- | --- | --- |
-| [NIGHTLINE G](#nightline-g) · 六档角色 | `themes/nightline_g_vivid` | [4.1.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.1.0.ndtheme) |
-| [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.2.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.2.0.ndtheme) |
+| [NIGHTLINE G](#nightline-g) · 六档角色 | `themes/nightline_g_vivid` | [4.2.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.2.0.ndtheme) |
+| [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.3.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.3.0.ndtheme) |
 
 ## EDGE STRIKE
 
-**1.2.0 · REFORGED** 重绘四台机甲，沿用原有主题 ID 和四档布局。眼甲独立计时，停车或匀速时也会眨眼。E 快速双眨，D 双眼同步闭合，S 缓慢收拢，X1 顺着侧脸斜向闭合。纵向 G 与功率继续控制光效强度。
+**1.3.0 · REFORGED** 重绘四台机甲，沿用原有主题 ID 和四档布局。眼甲独立计时，停车或匀速时也会眨眼。E 快速双眨，D 双眼同步闭合，S 缓慢收拢，X1 顺着侧脸斜向闭合。纵向 G 与功率继续控制光效强度。
 
 [零功率、零 G 的四档眨眼特写](examples/edge_strike/Blink.mp4) · [旧版 1.1.0 面甲对比](examples/edge_strike/Visors.jpg)
 
@@ -25,7 +25,7 @@ E 档黄蜂撑地起跑，D 档游隼展翼，S 档蚀日与红色速度环联�
 
 [六档全览](examples/nightline_g_vivid/Lineup.jpg) · [32 秒模拟视频](examples/nightline_g_vivid/Nightline-G.mp4)
 
-4.1 调整了纵向 G 光效。估算值的绝对值超过 0.01 G 后开始增强，0.15 G 达到满强度。峰值保持 300 毫秒后渐弱，停车或断开车辆连接时清零。G 数字沿用原来的计算方式。下方配图和视频来自 4.0。
+4.1 调整了纵向 G 光效。估算值的绝对值超过 0.01 G 后开始增强，0.15 G 达到满强度。峰值保持 300 毫秒后渐弱，停车或断开车辆连接时清零。G 数字沿用原来的计算方式。
 
 六张图来自同一套主题的模拟骑行，点击可查看原图。
 
@@ -56,7 +56,7 @@ E 档黄蜂撑地起跑，D 档游隼展翼，S 档蚀日与红色速度环联�
   </tr>
 </table>
 
-实际可用档位取决于车辆，档位未知时显示 Kafka。速度和功率刻度只影响画面比例。纵向 G 是估算值，负功率触发薄荷色回收光。`AIR` 表示室外气温，`BMS` 表示当前电池数据来源。系统顶栏和右上浮窗由原车叠加。
+实际可用档位取决于车辆，档位未知时显示 Kafka。速度和功率超出满刻度时保留实际数字。刻度不改变车辆设置。纵向 G 是估算值，负功率触发薄荷色回收光。`AIR` 表示室外气温，`BMS` 表示当前电池数据来源。系统顶栏和右上浮窗由原车叠加。
 
 [导航状态](examples/nightline_g_vivid/navigation.jpg) · [未连接车辆](examples/nightline_g_vivid/no-ble.jpg) · [Swift 绘制代码](themes/nightline_g_vivid/NightlineTheme.swift)
 

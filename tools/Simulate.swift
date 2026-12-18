@@ -9,7 +9,8 @@ defer { try? FileManager.default.removeItem(at: session) }
 let installed = try store.installFromZipData(
   Data(contentsOf: input), sourceKind: .zip, sourceURL: input.lastPathComponent, ownerSlug: "local")
 let draw = DashboardRenderer(hotThemeStore: store)
-let gear = [0, 1, 2, 3, 5, 6]
+let isEdge = installed.installId.hasSuffix("edge_strike")
+let gear = isEdge ? [1, 2, 3, 5] : [0, 1, 2, 3, 5, 6]
 let output = FileHandle.standardOutput
 let limit = Int(CommandLine.arguments[2])!
 let fps = 15.0
@@ -24,28 +25,28 @@ func velocity(_ s: Double) -> Double {
   if t < 12 { return 15 + 22 * smooth((t - 8) / 3.2) }
   if t < 16 { return 37 + 23 * smooth((t - 12) / 3.3) }
   if t < 20 { return 60 - 18 * smooth((t - 16) / 3.1) }
-  if t < 27 { return 42 + 43 * smooth((t - 20) / 6.25) }
-  return 85 - 28 * smooth((t - 27) / 4.4)
+  if t < 27 { return 42 + 58 * smooth((t - 20) / 6.25) }
+  return 100 - 28 * smooth((t - 27) / 4.4)
 }
 var km = 12.6
 var peak = 36.4
 for i in 0..<limit {
   let t = Double(i) / fps
-  let g = gear[min(5, i / 60)]
+  let g = gear[min(gear.count - 1, i / (isEdge ? 120 : 60))]
   let cur = velocity(t)
   let accel = (cur - velocity(t - 1.0 / fps)) * fps / 35.30394
-  let watts = accel < -0.015 ? accel * 4900.0 : min(6000.0, cur * 14.0 + accel * 18500.0)
-  let displayW = t > 25.4 && t < 26.8 ? 6000.0 : watts
+  let watts = accel < -0.015 ? accel * 4900.0 : min(10000.0, cur * 14.0 + accel * 18500.0)
+  let displayW = t > 25.4 && t < 26.8 ? 10000.0 : watts
   peak = max(peak, cur)
   km += cur / fps / 3600
   let snap = TelemetrySnapshot(
     speedKmh: cur, maxSpeedKmh: peak, avgSpeedKmh: km * 3600.0 / (2546 + t), tripDistanceKm: km,
     tripDurationSec: 2546 + t, longitudinalG: accel, telemetrySource: .vehicleBLE,
-    vehiclePowerWatts: displayW, peakPowerWatts: 6000, peakRegenWatts: -1950,
+    vehiclePowerWatts: displayW, peakPowerWatts: 10000, peakRegenWatts: -1950,
     vehicleBatteryPercent: 84, vehicleBatteryVoltage: 48.6, batterySourceKind: .smartBMS,
     vehicleRangeKm: 61.2, vehicleMainPowerOn: true, bleConnected: true,
     timestamp: Date(timeIntervalSince1970: 1_730_000_000 + t), isSimulated: false,
-    dashboardConnected: true, maxScaleKmh: 85, tirePressure: .samplePreview,
+    dashboardConnected: true, maxScaleKmh: 100, tirePressure: .samplePreview,
     vehicleTripDistanceKm: km, vehicleRunningTimeSec: 2546 + t,
     weather: WeatherReading(temperatureC: 18), vehicleGear: VehicleGearReading.fromNinebotRaw(g))
   guard let pb = draw.renderPixelBuffer(snapshot: snap, selection: .hot(installed.installId)) else {
