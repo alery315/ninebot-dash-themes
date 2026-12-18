@@ -88,7 +88,7 @@ private func nightStat(_ c:DashCanvas, _ x:Double, _ y:Double, _ key:String, _ n
     c.drawText(text:key,x:x,y:y,size:12.0,weight:DashFontWeight.bold,color:tone,align:DashTextAlign.left)
     c.drawText(text:number,x:x+36.0,y:y-0.5,size:size,weight:DashFontWeight.bold,color:railPalette.textPrimary,align:DashTextAlign.left,monoDigits:true)
     if unit != "" {
-        c.drawText(text:unit,x:x+(wide ? 90.0 : 85.0),y:y+1.0,size:12.0,weight:DashFontWeight.semibold,color:rgba(212.0,202.0,218.0),align:DashTextAlign.left)
+        c.drawText(text:unit,x:x+(wide ? 89.0 : 83.0),y:y+1.0,size:12.0,weight:DashFontWeight.semibold,color:rgba(212.0,202.0,218.0),align:DashTextAlign.left)
     }
 }
 
@@ -104,103 +104,206 @@ private func crimsonGlow(_ c:DashCanvas,_ x:Double,_ y:Double,_ r:Double,_ color
 }
 
 // Coordinates are relative to the cropped art. The masks and effects move together.
-private func crimsonScene(_ c:DashCanvas,_ rider:String,_ tone:DashColor,_ t:Double,_ air:Double,_ drive:Double,_ back:Bool) {
-    let white = railPalette.textPrimary
-    let sparkle = 0.5+0.5*dSin(t*2.65)
-    let rate = air/6.283185307
-    let f = back ? 1.0-rate : rate
-    let flash = 0.27+0.64*drive
-    let drift = dSin(air)*5.0+dSin(t*1.71)*1.9
-    let wake = dSin(air-0.57)*7.0
-    let period = dRem(t,8.0)
-    let blink = period < 4.0 ? dAbs(period-1.33) : dAbs(period-5.78)
-    if blink < 0.17 {
-        let eyelid = blink < 0.079 ? "2" : "1"
-        c.drawImage(name:"lid"+rider+"f"+eyelid,cx:224.0,cy:152.0,width:168.0,height:160.0)
+// Every node uses the native 848 x 480 layout. Dynamic light stays behind digits.
+private func tag(_ c:DashCanvas,_ value:String,_ x:Double,_ y:Double,_ size:Double,_ color:DashColor) {
+    c.drawText(text:value,x:x,y:y,size:size,weight:DashFontWeight.heavy,color:color,align:DashTextAlign.center,monoDigits:true,glowColor:rgba(4.0,4.0,8.0,0.94))
+}
+
+private func racing(_ c:DashCanvas,_ valid:Bool,_ v:Double,_ x:Double,_ y:Double,_ height:Double,_ angle:Double,_ mech:Bool) {
+    if !valid {
+        tag(c,"--",x,y,height*0.79,railPalette.textSecondary)
+        return
     }
-    if rider == "0" {
-        hairLock(c,292.0,119.0,345.0,177.0,366.0,89.0+wake,410.0+drift,133.0+wake,1.9,rgba(211.0,98.0,150.0,0.80))
-        hairLock(c,185.0,113.0,157.0,209.0,89.0,111.0+drift,52.0,201.0+wake,-2.6,rgba(130.0,41.0,84.0))
-        for i in 0..<3 {
-            let j = toDouble(i)
-            let x = i == 0 ? 389.0 : (i == 1 ? 295.0 : 348.0)
-            let y = i == 0 ? 209.0 : (i == 1 ? 309.0 : 288.0)
-            let u = 29.0+72.0*j
-            let v = 304.0+27.0*j
-            let h = (y+v)*0.5+12.0*dSin(air+j)
-            let cord = DashPath()
-            cord.moveTo(x,y)
-            cord.quadTo((x+u)*0.5,h,u,v)
-            c.strokePath(path:cord,color:withAlpha(tone,0.3+0.48*drive),lineWidth:1.35)
-            let p = dRem(f+j/3.0,1.0)
-            let px = x+(u-x)*p
-            let py = (1.0-p)*(1.0-p)*y+2.0*(1.0-p)*p*h+p*p*v
-            crimsonGlow(c,px,py,13.0,tone,flash)
-            railStar(c,px,py,3.3+2.0*drive,white)
-        }
-        let bx = 365.0+31.0*dSin(0.85*t)
-        let by = 65.0+16.0*dSin(1.7*t)
-        for j in 0..<2 {
-            let span = (j == 0 ? 1.0 : -1.0)*(7.2+4.8*dSin(10.0*t))
-            let wing = DashPath()
-            wing.moveTo(bx,by)
-            wing.quadTo(bx+span*0.33,by-9.0,bx+span,by-11.0)
-            wing.quadTo(bx+span,by-2.0,bx+span*0.45,by)
-            wing.quadTo(bx+span*0.75,by+7.0,bx,by)
-            c.fillPath(path:wing,color:withAlpha(tone,0.72))
-            c.strokePath(path:wing,color:withAlpha(white,0.75),lineWidth:0.9)
-        }
-        crimsonGlow(c,bx,by,18.0,tone,0.50)
-    } else if rider == "2" {
-        hairLock(c,286.0,142.0,322.0,99.0,361.0+drift,223.0,410.0,119.0+wake,3.2,rgba(241.0,221.0,185.0,0.72))
-        hairLock(c,137.0,133.0,107.0,79.0,79.0,125.0+drift,48.0,67.0+wake,-1.65,rgba(250.0,247.0,214.0,0.7))
-        crimsonGlow(c,423.0,92.0,19.0,tone,0.23+0.4*sparkle)
-        for i in 0..<4 {
-            let j = toDouble(i)
-            let p = dRem(f+j*0.25,1.0)
-            let x = 146.0+279.0*p
-            let y = 315.0-74.0*p-12.0*p*p
-            let wave = DashPath()
-            wave.moveTo(142.0,316.0)
-            wave.quadTo(230.0,301.0+8.0*j+drift,311.0,268.0+4.0*j)
-            wave.quadTo(384.0,231.0+wake,446.0,224.0-7.0*j)
-            c.strokePath(path:wave,color:withAlpha(tone,flash*(0.44-j*0.07)),lineWidth:1.25)
-            crimsonGlow(c,x,y,22.0,tone,dSin(p*3.14159)*flash)
-            railStar(c,x,y,5.0+3.0*drive,withAlpha(white,dSin(p*3.14159)))
-        }
-    } else if rider == "3" {
-        hairLock(c,201.0,205.0,169.0,266.0,106.0+drift,189.0,58.0,244.0+wake,2.8,rgba(255.0,232.0,223.0,0.72))
-        hairLock(c,285.0,144.0,320.0,156.0,366.0,67.0+drift,397.0,142.0+wake,-2.0,rgba(255.0,236.0,222.0,0.75))
-        crimsonGlow(c,98.0,158.0,24.0,tone,0.45+0.32*sparkle+0.22*drive)
-        crimsonGlow(c,211.0,281.0,25.0+8.0*drive,tone,flash)
-        for j in 0..<3 {
-            let n = toDouble(j)
-            let p = dRem(f+n/3.0,1.0)
-            let x = 135.0+271.0*p
-            let y = 352.0-18.0*p-96.0*p*p
-            let path = DashPath()
-            path.moveTo(122.0,350.0+n*4.0)
-            path.quadTo(300.0,355.0+drift,413.0,225.0-n*7.0)
-            c.strokePath(path:path,color:withAlpha(tone,flash*(0.72-n*0.16)),lineWidth:1.0+n*0.6)
-            crimsonGlow(c,x,y,23.0,tone,flash*dSin(p*3.14159))
-        }
-    } else {
-        hairLock(c,210.0,106.0,155.0,167.0,76.0,95.0+wake,44.0,175.0+drift,-2.9,rgba(241.0,211.0,211.0,0.8))
-        hairLock(c,232.0,161.0,178.0,202.0,98.0+drift,177.0,75.0,243.0+wake,2.1,rgba(255.0,230.0,231.0,0.7))
-        let angle = 216.0+166.0*f
-        c.drawArc(cx:253.0,cy:117.0,radius:109.0,startDeg:angle-26.0,endDeg:angle,color:withAlpha(tone,flash),lineWidth:2.0)
-        for j in 0..<2 {
-            let p = dRem(f+toDouble(j)*0.5,1.0)
-            let x = 207.0+274.0*p
-            let y = 296.0-116.0*p-27.0*p*p
-            let glow = flash*dSin(p*3.14159)
-            c.drawLine(x1:x,y1:y,x2:x-26.0,y2:y+12.0+5.0*p,color:withAlpha(tone,glow),width:3.3)
-            crimsonGlow(c,x,y,16.0+drive*16.0,tone,glow)
-            railStar(c,x,y,4.0+5.0*drive,withAlpha(white,glow))
+    let value = toDouble(roundInt(v))
+    if value >= 1000.0 {
+        tag(c,fmt0(value),x,y,height*0.49,railPalette.textPrimary)
+        return
+    }
+    let digits = value < 10.0 ? 1 : (value < 100.0 ? 2 : 3)
+    let h = digits == 3 ? height*0.72 : height
+    let key = mech ? "mech" : "race"
+    for j in 0..<3 {
+        if j < digits {
+            let rank = digits-j
+            let base = rank == 1 ? 1.0 : (rank == 2 ? 10.0 : 100.0)
+            let unit = value-dRem(value,base)
+            let num = fmt0(dRem(unit/base,10.0))
+            let dx = (toDouble(j)-toDouble(digits-1)*0.5)*h*0.86
+            c.drawImage(name:key+num,cx:x+dx,cy:y+dx*angle*0.01745,width:h,height:h,rotationDeg:angle)
         }
     }
 }
 
+private func edgeStrip(_ c:DashCanvas,_ x:Double,_ y:Double,_ width:Double,_ slope:Double,_ n:Int,_ part:Double,_ hue:DashColor,_ h:Double) {
+    for i in 0..<n {
+        let j = toDouble(i)
+        let step = width/toDouble(n)
+        let lit = dClamp(part*toDouble(n)-j,0.0,1.0)
+        let u = x+j*step
+        let v = y+slope*j
+        c.drawLine(x1:u,y1:v,x2:u+h*0.47,y2:v-h,color:lit > 0.0 ? withAlpha(hue,0.38+0.62*lit) : withAlpha(hue,0.19),width:step*0.63)
+    }
+}
+
+private func unleashed(_ c:DashCanvas,_ id:String,_ t:Double,_ phase:Double,_ orbit:Double,_ power:Double,_ capacity:Double,_ rateV:Double,_ load:Double,_ intro:Double,_ rev:Bool,_ col:DashColor,_ tint:DashColor) {
+    let white = railPalette.textPrimary
+    let gold = rgba(255.0,215.0,142.0)
+    let pulse = 0.5+0.5*dCos(2.43*t)
+    let wind = dSin(phase)*4.0
+    let drive = dMin(1.0,0.67*power+0.75*load+intro)
+    let f = rev ? 1.0-phase/6.283185307 : phase/6.283185307
+    crimsonGlow(c,728.0,120.0,230.0,col,0.045+0.05*pulse)
+    if id == "0" {
+        hairLock(c,512.0,118.0,550.0,66.0,633.0+wind,187.0,711.0,121.0+wind*2.0,2.0,rgba(191.0,72.0,117.0,0.64))
+        hairLock(c,393.0,165.0,353.0,205.0,306.0,84.0+wind,346.0,63.0+wind,-2.0,rgba(153.0,52.0,95.0,0.72))
+        // Anchors follow the glove. The speed itself never moves.
+        for j in 0..<4 {
+            let i = toDouble(j)
+            let x = j == 0 ? 104.0 : (j == 1 ? 162.0 : (j == 2 ? 219.0 : 265.0))
+            let y = j == 0 ? 226.0 : 211.0
+            let tx = j == 0 ? 193.0 : 230.0
+            let ty = j == 0 ? 139.0 : 125.0
+            let p = dRem(f+0.25*i,1.0)
+            let curve = (5.0-4.2*drive)*dSin(t*2.4+i)
+            let thread = DashPath()
+            thread.moveTo(tx,ty)
+            thread.quadTo((x+tx)*0.5+curve,(y+ty)*0.5,x,y)
+            c.strokePath(path:thread,color:withAlpha(tint,0.36+drive*0.62),lineWidth:1.2)
+            let sx = tx+(x-tx)*p+2.0*curve*p*(1.0-p)
+            let sy = ty+(y-ty)*p
+            crimsonGlow(c,sx,sy,11.0,tint,0.35+0.55*drive)
+            railStar(c,sx,sy,2.0+drive*2.8,white)
+            railStar(c,x,y,7.0+2.0*pulse,col)
+            railStar(c,x,y,3.2,white)
+        }
+        let bx = 324.0+36.0*dSin(t*0.84)
+        let by = 330.0+15.0*dSin(t*1.63)
+        for j in 0..<2 {
+            let wing = DashPath()
+            let w = (j == 0 ? -1.0 : 1.0)*(9.5+5.5*dSin(t*9.5))
+            wing.moveTo(bx,by)
+            wing.quadTo(bx+w*0.2,by-9.0,bx+w,by-11.0)
+            wing.quadTo(bx+w,by-3.0,bx+w*0.45,by)
+            wing.quadTo(bx+w,by+7.0,bx,by)
+            c.fillPath(path:wing,color:withAlpha(col,0.8))
+            c.strokePath(path:wing,color:white,lineWidth:0.8)
+        }
+        crimsonGlow(c,bx,by,17.0,col,0.53)
+        crimsonGlow(c,58.0,167.0,23.0,col,pulse*0.62)
+        let u = 247.0+404.0*f
+        let h = 360.0+30.0*dSin(f*2.15)
+        crimsonGlow(c,u,h,17.0,tint,0.36+0.53*drive)
+        railStar(c,u,h,3.0+drive*3.0,white)
+    } else if id == "2" {
+        hairLock(c,130.0,181.0,93.0,158.0,52.0,248.0+wind,8.0,209.0+wind*2.2,2.2,rgba(240.0,215.0,177.0,0.88))
+        hairLock(c,211.0,246.0,238.0,215.0,269.0,310.0,313.0+wind,313.0+wind,-2.6,rgba(255.0,243.0,210.0,0.74))
+        crimsonGlow(c,582.0,120.0,14.0,col,0.2+0.38*pulse+0.38*drive)
+        for j in 0..<12 {
+            let p = dRem(f+toDouble(j)/12.0,1.0)
+            let x = 304.0+274.0*p
+            let y = 163.0-92.0*dSin(p*2.88)-15.0*p
+            crimsonGlow(c,x,y,14.0,col,0.1+drive*0.48*dSin(p*3.14159))
+        }
+        for n in 0..<3 {
+            let p = dRem(f+toDouble(n)/3.0,1.0)
+            let x = 281.0+283.0*p
+            let y = 404.0-8.0*p-44.0*p*p
+            crimsonGlow(c,x,y,19.0,tint,0.29+0.69*drive)
+            railStar(c,x,y,4.0+drive*4.0,white)
+        }
+        let a = orbit*4.0
+        railStar(c,94.0+61.0*dCos(a),395.0+59.0*dSin(a),5.5,gold)
+    } else if id == "3" {
+        hairLock(c,162.0,229.0,115.0,243.0,73.0,176.0+wind,1.0,218.0+wind*1.9,3.0,rgba(255.0,220.0,209.0,0.71))
+        hairLock(c,187.0,254.0,121.0,224.0,42.0,324.0+wind,10.0,301.0+wind,-2.2,rgba(232.0,201.0,200.0,0.86))
+        crimsonGlow(c,45.0,155.0,16.0+11.0*drive,col,0.25+0.28*pulse+0.39*drive)
+        crimsonGlow(c,127.0,104.0,13.0,col,0.18+0.56*pulse)
+        crimsonGlow(c,230.0,363.0,18.0+16.0*drive,tint,0.25+0.66*drive)
+        crimsonGlow(c,469.0,334.0,121.0,tint,0.08+0.32*drive)
+        for i in 0..<13 {
+            let j = toDouble(i)
+            let p = dRem(f+j*0.618,1.0)
+            let x = 177.0-190.0*p+27.0*dSin(j*3.9)
+            let y = 385.0+78.0*p-j*6.5
+            let len = 7.0+33.0*drive
+            c.drawLine(x1:x,y1:y,x2:x-len,y2:y+0.43*len,color:withAlpha(tint,(0.18+drive*0.77)*dSin(p*3.14159)),width:1.25)
+        }
+        for i in 0..<2 {
+            let sign = i == 0 ? -1.0 : 1.0
+            let x = 469.0+sign*(34.0+112.0*f)
+            crimsonGlow(c,x,118.0+f*f*38.0,27.0,tint,0.75*drive*dSin(f*3.14159))
+        }
+    } else {
+        hairLock(c,435.0,146.0,354.0,182.0,222.0,94.0+wind,111.0,154.0+wind*2.3,2.0,rgba(252.0,215.0,195.0,0.77))
+        hairLock(c,402.0,216.0,317.0,227.0,285.0,91.0+wind,145.0,185.0+wind*1.4,-2.0,rgba(229.0,187.0,175.0,0.62))
+        let angle = 223.0+160.0*f
+        c.drawArc(cx:538.0,cy:159.0,radius:86.0,startDeg:angle-12.0,endDeg:angle,color:withAlpha(col,0.7*drive),lineWidth:1.65)
+        for j in 0..<2 {
+            let p = dRem(f+toDouble(j)*0.5,1.0)
+            let x = 352.0+282.0*p
+            let y = 328.0-79.0*p-25.0*p*p
+            let hot = (0.42+0.56*drive)*dSin(p*3.14159)
+            crimsonGlow(c,x,y,13.0+20.0*drive,tint,hot)
+            c.drawLine(x1:x,y1:y,x2:x-27.0,y2:y+8.0+p*5.0,color:withAlpha(white,hot),width:1.5)
+            railStar(c,x,y,3.0+6.0*drive,withAlpha(white,hot))
+        }
+        for j in 0..<6 {
+            let n = toDouble(j)
+            let p = dRem(t*0.154+0.618*n,1.0)
+            let x = 614.0-351.0*p+12.0*dSin(t+n)
+            let y = 163.0+199.0*p+53.0*dSin(n*3.74)
+            let leaf = DashPath()
+            leaf.moveTo(x,y)
+            leaf.quadTo(x-9.0,y-5.0,x-13.0,y+6.0*dCos(t+n))
+            leaf.quadTo(x-6.0,y+4.0,x,y)
+            c.fillPath(path:leaf,color:withAlpha(col,0.55*dSin(3.14159*p)))
+        }
+    }
+    // Speed controls the moving highlight, independently of the power indicators.
+    if id == "0" {
+        let r = 654.0+165.0*capacity
+        let h = 302.0-34.0*(1.0-dAbs(2.0*capacity-1.0))
+        if capacity > 0.0 {
+            c.drawLine(x1:656.0,y1:302.0,x2:dMin(736.0,r),y2:capacity < 0.5 ? h : 268.0,color:col,width:2.1)
+            if capacity > 0.5 { c.drawLine(x1:736.0,y1:268.0,x2:r,y2:h,color:col,width:2.1) }
+            railStar(c,r,h,4.0+2.5*pulse,white)
+        }
+        for j in 0..<4 {
+            let p = dRem(f+toDouble(j)/4.0,1.0)
+            let x = 246.0+400.0*p
+            let h = 359.0+30.0*dSin(p*2.1)
+            railStar(c,x,h,1.5+3.0*rateV,withAlpha(tint,0.55+rateV*0.4))
+        }
+    } else if id == "2" {
+        let p = 3.62-3.06*f
+        let x = 453.0+155.0*dCos(p)
+        let y = 216.0+150.0*dSin(p)
+        crimsonGlow(c,x,y,18.0,col,(rateV*0.68+0.23)*dSin(f*3.14159))
+        railStar(c,x,y,2.5+rateV*4.5,withAlpha(white,dSin(f*3.14159)))
+    } else if id == "3" {
+        for i in 0..<2 {
+            let side = i == 0 ? -1.0 : 1.0
+            let x = 465.0+side*(56.0+98.0*f)
+            let y = 311.0-23.0*f*f
+            let hot = (0.18+drive*0.79)*dSin(f*3.14159)
+            c.drawLine(x1:x,y1:y,x2:x-side*28.0,y2:y+6.0*f,color:withAlpha(tint,hot),width:2.4)
+            crimsonGlow(c,x,y,20.0,tint,hot)
+        }
+        let a = dRem(t*0.32,1.0)
+        let x = 83.0+156.0*a
+        let y = 377.0-70.0*dSin(a*1.8)
+        crimsonGlow(c,x,y,18.0,col,dSin(a*3.14159)*(0.20+0.64*drive))
+    } else {
+        for i in 0..<3 {
+            let p = dRem(f+toDouble(i)/3.0,1.0)
+            let x = 12.0+197.0*p
+            let y = 420.0-60.0*p
+            let h = (0.39+0.55*rateV)*dSin(p*3.14159)
+            crimsonGlow(c,x,y,16.0+drive*8.0,tint,h)
+            railStar(c,x,y,2.3+drive*4.5,withAlpha(white,h))
+        }
+    }
+}
 private func enTurn(_ turn:NavigationManeuver) -> String {
     if turn == NavigationManeuver.left { return "LEFT" }
     if turn == NavigationManeuver.right { return "RIGHT" }
@@ -221,7 +324,7 @@ private func navMeters(_ distance:Double) -> String {
 }
 private func routeEN(_ c:DashCanvas,_ ctx:DashThemeContext,_ col:DashColor) {
     let nav = ctx.effectiveNav
-    let ink = rgba(6.0,12.0,26.0,0.95)
+    let ink = rgba(6.0,12.0,26.0,1.0)
     let white = railPalette.textPrimary
     let pathCol = rgba(110.0,240.0,227.0)
     let active = nav.status == NavigationStatus.navigating
@@ -277,46 +380,11 @@ private func routeEN(_ c:DashCanvas,_ ctx:DashThemeContext,_ col:DashColor) {
     c.restore()
 }
 
-private func starTrails(_ c: DashCanvas, _ u:DashColor, _ force:Double, _ sign:Double, _ phase:Double, _ orbit:Double) {
-    if force <= 0.01 { return }
-    let white = railPalette.textPrimary
-    let a = dMin(1.0,force)
-    c.save()
-    c.clipRect(rect:DashRect(x:237.0,y:44.0,width:433.0,height:357.0))
-    c.drawRadialGlow(cx:452.0,cy:221.0,radius:222.0,innerColor:withAlpha(u,force*0.065),outerColor:withAlpha(u,0.0))
-    for j in 0..<26 {
-        let n = toDouble(j)
-        let angle = n*2.39996+0.17*orbit
-        let age = dRem(n*0.618+phase,1.0)
-        let d = sign < 0.0 ? 1.0-age : age
-        let radius = 119.0+119.0*d*d
-        let tail = sign*force*(6.0+d*49.0)
-        let dx = dCos(angle)
-        let dy = dSin(angle)
-        let x = 451.0+radius*dx
-        let y = 216.0+radius*dy
-        let vis = a*dSin(age*3.14159265)
-        c.drawLine(x1:x,y1:y,x2:x-dx*tail,y2:y-dy*tail,color:withAlpha(u,vis*0.57),width:1.7)
-        c.drawLine(x1:x,y1:y,x2:x-dx*tail*0.29,y2:y-dy*tail*0.29,color:withAlpha(white,vis*0.8),width:1.4)
-    }
-    for j in 0..<5 {
-        let radius = 183.0+toDouble(j)*5.0
-        let head = 2.0*orbit+toDouble(j)*1.256637
-        let length = (force*0.75+0.08)/9.0
-        for k in 0..<9 {
-            let value = toDouble(k)
-            let p1 = head-sign*value*length
-            let p2 = p1-sign*length
-            let visibility = (1.0-value/9.0)*a
-            c.drawArc(cx:452.0,cy:246.0,radius:radius,startDeg:dMin(p1,p2)*57.29578,endDeg:dMax(p1,p2)*57.29578,color:withAlpha(k == 0 ? white : u,visibility),lineWidth:1.25+2.4*visibility)
-        }
-        let x = 452.0+radius*dCos(head)
-        let y = 246.0+radius*dSin(head)
-        c.drawRadialGlow(cx:x,cy:y,radius:22.0,innerColor:withAlpha(u,0.93*a),outerColor:withAlpha(u,0.0))
-        railStar(c,x,y,8.0,withAlpha(white,a))
-    }
-    c.restore()
+private func blinkValue(_ t:Double) -> Double {
+    let age = dRem(t,8.0)
+    return age < 4.0 ? dAbs(age-1.33) : dAbs(age-5.78)
 }
+
 func drawCrimsonTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: ReactiveThemeState, snapshot: TelemetrySnapshot) {
     let s = snapshot
     // Read per-dashboard history before the host refreshes the reactive channels.
@@ -349,7 +417,7 @@ func drawCrimsonTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: Rea
     let fadeTime = dMax(0.0,dt-holdLeft)
     let intensity = resetLight || rising ? light : light+(priorLight-light)*dExp(-fadeTime/0.18)
     let signG = signed < 0.0 ? -1.0 : 1.0
-    let force = intensity*1.24
+
     reactiveFX.warpPhase = intensity
     reactiveFX.starPhase = remaining
     let air = dRem((ctx.fx.didSnap ? 0.0 : priorAir)+dt*(1.6+0.023*v+3.0*intensity),6.283185307)
@@ -368,191 +436,155 @@ func drawCrimsonTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: Rea
     let col = ribbonColor(style)
     let t = ctx.now
     let nav = ctx.signals.isNavActive
-    let speed = direct ? dashboardSpeedText(s) : "--"
+
     // Reference scales only. Never cap the numeric telemetry readouts.
     let pct = dClamp(v/100.0,0.0,1.0)
     let w = s.vehiclePowerWatts ?? 0.0
     let regen = ctx.signals.hasPower && w < 0.0
-    let part = dClamp(dAbs(w)/10000.0,0.0,1.0)
+    let part = !ctx.signals.hasPower ? 0.0 : dClamp(dAbs(w)/10000.0,0.0,1.0)
     let tint = regen ? pal.accentRegen : col
     let flow = regen ? pal.accentRegen : (signed < -0.010 ? rgba(187.0,164.0,255.0) : col)
     let shift = ctx.signals.hasVehicleGear && !ctx.fx.didSnap ? dClamp(ctx.fx.gearShiftElapsedSec/0.53333333,0.0,1.0) : 1.0
     let trip = formatSingleMetric(kind:MetricKind.tripDistance,ctx:ctx,pal:pal)
     let avg = formatSingleMetric(kind:MetricKind.avgSpeed,ctx:ctx,pal:pal)
-    let clock = formatSingleMetric(kind:MetricKind.clock,ctx:ctx,pal:pal)
+
     let parked = v < 0.5
+    let id = nightPassenger(gear)
+    let old = nightPassenger(ctx.fx.previousGearLabel)
+    let intro = dSin(shift*3.14159265)*(parked ? 0.92 : 0.55)
+    let level = ctx.battery.percent ?? -1
+    let soc = level >= 0 ? ctx.battery.percentText : "--%"
+    let capacity = dClamp(toDouble(level)/100.0,0.0,1.0)
+    let bat = level < 0 ? mute : (level < 10 ? withAlpha(pal.accentDanger,0.88+0.12*dSin(t*2.0)) : (level < 20 ? pal.accentWarn : white))
+    let rangeText = s.vehicleRangeKm != nil ? fmt0(s.vehicleRangeKm ?? 0.0)+" KM" : "-- KM"
+    let volt = ctx.battery.voltageText ?? "-- V"
+    let smart = s.batterySourceKind == BatterySourceKind.smartBMS
+    let temp = s.weather.temperatureC
+    let watts = ctx.signals.hasPower ? fmt0(w)+" W" : "-- W"
+    let gText = direct ? (signed >= 0.009 ? "+" : "")+fmt2(amp < 0.009 ? 0.0 : signed)+" G" : "-- G"
+    let gs = gear == "" ? "--" : gear
+    let ws = strLen(watts)>7 ? 17.0 : (strLen(watts)>6 ? 20.0 : 23.0)
+    let top = formatSingleMetric(kind:MetricKind.maxSpeed,ctx:ctx,pal:pal)
+    let dist = direct || s.usesVehicleTripDistance ? trip.value : "--"
+    let duration = direct || s.usesVehicleRunningTime ? nightDuration(s.displayedTripDurationSec) : "--"
+    let maxText = direct ? top.value : "--"
+    let avgText = direct ? avg.value : "--"
+    let tires = hasPriorityTirePressure(ctx)
     canvas.save()
     canvas.scale(sx:ctx.screen.width/848.0,sy:ctx.screen.height/480.0)
-    let rider = nightPassenger(gear)
-    let lastRider = nightPassenger(ctx.fx.previousGearLabel)
-    canvas.drawImage(name:"sky"+rider,cx:424.0,cy:240.0,width:848.0,height:480.0)
-    if shift < 1.0 && lastRider != rider {
-        let blend = shift*shift*(3.0-2.0*shift)
-        canvas.drawImage(name:"sky"+lastRider,cx:424.0,cy:240.0,width:848.0,height:480.0,alpha:1.0-blend)
+    canvas.drawImage(name:"art"+id,cx:424.0,cy:240.0,width:848.0,height:480.0)
+    if shift < 1.0 && old != id {
+        canvas.drawImage(name:"art"+old,cx:424.0,cy:240.0,width:848.0,height:480.0,alpha:0.45*(1.0-shift)*(1.0-shift))
     }
-
-    canvas.drawRadialGlow(cx:456.0,cy:193.0,radius:268.0,innerColor:withAlpha(col,0.127+0.025*dSin(t)),outerColor:withAlpha(col,0.0))
-
-    let breath = dSin(t*1.86)*1.45
-    let approach = (1.0-shift)*(1.0-shift)
-    let drift = 0.85*dSin(t*0.93)+approach*8.0
-    let pos = breath+approach*4.0
-    canvas.save()
-    canvas.translate(dx:208.0+drift,dy:38.0+pos)
-    canvas.drawImage(name:"body"+rider,cx:300.0,cy:190.0,width:600.0,height:380.0)
-    crimsonScene(canvas,rider,col,t,air,dMin(1.0,0.65*part+0.65*force+approach*0.4),regen || signed < -0.01)
+    unleashed(canvas,id,t,air,orbit,part,capacity,pct,intensity,intro,regen || signed < -0.010,col,tint)
+    let blink = blinkValue(t)
+    if blink < 0.17 {
+        let lid = blink < 0.079 ? "2" : "1"
+        let xx = id == "0" ? 470.0 : (id == "2" ? 190.0 : (id == "3" ? 210.0 : 516.0))
+        let yy = id == "0" ? 145.0 : (id == "2" ? 220.0 : (id == "3" ? 215.0 : 147.0))
+        canvas.drawImage(name:"lid"+id+"f"+lid,cx:xx,cy:yy,width:140.0,height:90.0)
+    }
     canvas.restore()
-    starTrails(canvas,flow,force*0.57,signG,air/6.283185307,orbit)
-    canvas.drawImage(name:"rail",cx:424.0,cy:240.0,width:848.0,height:480.0)
-    let end = 147.6+244.8*pct
-    if pct > 0.001 {
-        canvas.drawArc(cx:452.0,cy:246.0,radius:186.0,startDeg:147.6,endDeg:end,color:withAlpha(flow,0.48),lineWidth:1.65)
-    }
-    let x = 452.0+186.0*dCos(end*0.01745329252)
-    let y = 246.0+186.0*dSin(end*0.01745329252)
-    canvas.drawRadialGlow(cx:x,cy:y,radius:20.0,innerColor:col,outerColor:withAlpha(col,0.0))
-    railStar(canvas,x,y,12.0,white)
-    for i in 0..<4 {
-        let edge = orbit+toDouble(i)*1.570796
-        let r = 203.0+9.0*dSin(toDouble(i))
-        let sparkX = 452.0+r*dCos(edge)
-        let sparkY = 246.0+r*dSin(edge)
-        canvas.drawRadialGlow(cx:sparkX,cy:sparkY,radius:9.0,innerColor:withAlpha(col,0.61),outerColor:withAlpha(col,0.0))
-        railStar(canvas,sparkX,sparkY,4.0,white)
-    }
-    if shift < 1.0 {
-        canvas.drawArc(cx:452.0,cy:246.0,radius:195.0,startDeg:117.0+180.0*shift,endDeg:117.0+333.0*shift,color:withAlpha(white,dSin(shift*3.14159)),lineWidth:4.0)
-    }
-
-    // A fixed camera follows the engine. The time-integrated rail phase scrolls sleepers.
-    let trainX = 128.0+195.0*pct
-    if !parked {
-        for k in 0..<24 {
-            let tie = (toDouble(k)-air/6.283185307)*38.0
-            canvas.drawLine(x1:tie,y1:451.0,x2:tie-7.0,y2:456.0,color:withAlpha(gold,0.83),width:1.7)
-        }
-        for k in 0..<5 {
-            let sx = trainX+315.0-dRem(air*45.35916+toDouble(k)*57.0,285.0)
-            railStar(canvas,sx,398.0+14.0*dSin(toDouble(k)*2.1),1.5+toDouble(k%3),withAlpha(white,0.48))
-        }
-    }
-    if force>0.01 {
-        for j in 0..<4 {
-            let y0 = 430.0+4.0*toDouble(j)
-            canvas.drawLine(x1:trainX-58.0-13.0*toDouble(j),y1:y0,x2:trainX+24.0,y2:y0,color:withAlpha(flow,0.48*force),width:1.4)
-        }
-        canvas.drawRadialGlow(cx:trainX+364.0,cy:430.0,radius:48.0,innerColor:withAlpha(flow,force*0.5),outerColor:withAlpha(flow,0.0))
-    }
-    canvas.drawImage(name:"express",cx:trainX+219.0,cy:422.0,width:438.0,height:80.0)
-    canvas.drawRadialGlow(cx:trainX+364.0,cy:430.0,radius:18.0+4.0*dSin(t*2.0),innerColor:withAlpha(gold,0.62),outerColor:withAlpha(gold,0.0))
-    railStar(canvas,trainX+364.0,430.0,6.0,white)
-    canvas.restore()
-
     canvas.save()
     canvas.clipOutKeepouts()
     canvas.scale(sx:ctx.screen.width/848.0,sy:ctx.screen.height/480.0)
-    if nav {
-        canvas.fillLinearGradient(rect:DashRect(x:0.0,y:44.0,width:270.0,height:310.0),x1:0.0,y1:240.0,x2:0.0,y2:354.0,colors:[rgba(17.0,9.0,24.0),rgba(6.0,10.0,19.0,0.0)])
-        routeEN(canvas,ctx,col)
-        let navG = direct ? (signed >= 0.009 ? "+" : "") + fmt2(dAbs(signed)<0.009 ? 0.0 : signed) + " G" : "-- G"
-        canvas.drawText(text:navG,x:224.0,y:84.0,size:14.0,weight:DashFontWeight.bold,color:flow,align:DashTextAlign.center,monoDigits:true,glowColor:pal.bgPrimary)
+    if id == "0" {
+        racing(canvas,direct,v,164.0,263.0,110.0,0.0,false)
+        tag(canvas,"KM/H",165.0,331.0,16.0,white)
+        tag(canvas,watts,175.0,356.0,ws,tint)
+        tag(canvas,gText,164.0,382.0,18.0,flow)
+        tag(canvas,soc,740.0,321.0,strLen(soc)>3 ? 36.0 : 43.0,bat)
+        tag(canvas,rangeText,740.0,353.0,19.0,gold)
+        tag(canvas,volt,740.0,376.0,16.0,white)
+        crimsonGlow(canvas,737.0,269.0,22.0,col,0.23+0.64*capacity)
+        edgeStrip(canvas,43.0,372.0,60.0,0.0,9,part,tint,6.0)
+        if !nav { tag(canvas,gs,199.0,83.0,strLen(gs)>1 ? 20.0 : 27.0,col) }
+    } else if id == "2" {
+        racing(canvas,direct,v,458.0,208.0,103.0,0.0,false)
+        tag(canvas,"KM/H",459.0,279.0,16.0,white)
+        tag(canvas,watts,460.0,302.0,ws,tint)
+        tag(canvas,gText,460.0,324.0,16.0,flow)
+        tag(canvas,soc,95.0,373.0,strLen(soc)>3 ? 31.0 : 37.0,bat)
+        tag(canvas,rangeText,95.0,406.0,18.0,gold)
+        tag(canvas,volt,95.0,428.0,15.0,white)
+        if level > 0 { canvas.drawArc(cx:94.0,cy:395.0,radius:58.0,startDeg:138.0,endDeg:138.0+264.0*capacity,color:col,lineWidth:2.2) }
+        if !nav { tag(canvas,gs,52.0,91.0,strLen(gs)>1 ? 22.0 : 32.0,col) }
+        for i in 0..<20 {
+            let j = toDouble(i)
+            let a = 3.62-j*0.161
+            let x = 453.0+142.0*dCos(a)
+            let y = 216.0+137.0*dSin(a)
+            let hot = part*20.0-j
+            let p = DashPath()
+            p.moveTo(453.0+152.0*dCos(a+0.068),216.0+147.0*dSin(a+0.068))
+            p.lineTo(453.0+152.0*dCos(a-0.068),216.0+147.0*dSin(a-0.068))
+            p.lineTo(453.0+132.0*dCos(a-0.068),216.0+127.0*dSin(a-0.068))
+            p.lineTo(453.0+132.0*dCos(a+0.068),216.0+127.0*dSin(a+0.068))
+            p.close()
+            canvas.fillPath(path:p,color:withAlpha(tint,0.08+0.44*dClamp(hot,0.0,1.0)))
+            canvas.strokePath(path:p,color:withAlpha(hot > 0.0 ? white : gold,0.43),lineWidth:0.8)
+            railStar(canvas,x,y,4.3,withAlpha(gold,hot > 0.0 ? 0.82 : 0.25))
+            if hot > 0.0 { crimsonGlow(canvas,x,y,13.0,tint,0.4+0.34*dSin(air-j*0.9)) }
+        }
+    } else if id == "3" {
+        racing(canvas,direct,v,469.0,215.0,111.0,0.0,true)
+        tag(canvas,"KM/H",467.0,288.0,18.0,white)
+        let mode = !direct ? "NO BLE" : (parked ? "STANDBY" : (regen ? "REGEN" : (w >= 4000.0 ? "OVERDRIVE" : (w >= 1500.0 ? "IGNITION" : "CRUISE"))))
+        tag(canvas,mode,481.0,139.0,14.0,tint)
+        edgeStrip(canvas,303.0,342.0,204.0,0.0,16,part,tint,13.0)
+        tag(canvas,watts,573.0,335.0,ws,regen ? tint : white)
+        edgeStrip(canvas,380.0,398.0,73.0,-0.2,8,intensity,flow,8.0)
+        tag(canvas,gText,510.0,391.0,19.0,flow)
+        tag(canvas,soc,728.0,332.0,strLen(soc)>3 ? 32.0 : 39.0,bat)
+        tag(canvas,rangeText,692.0,378.0,16.0,white)
+        tag(canvas,volt,772.0,378.0,16.0,white)
+        for i in 0..<6 {
+            let j = toDouble(i)
+            canvas.drawLine(x1:783.0+j*2.9,y1:364.0-j*9.0,x2:796.0+j*2.9,y2:364.0-j*9.0,color:withAlpha(col,0.19+0.81*dClamp(capacity*6.0-j,0.0,1.0)),width:5.0)
+        }
+        if !nav { tag(canvas,gs,36.0,70.0,strLen(gs)>1 ? 18.0 : 30.0,white) }
     } else {
+        racing(canvas,direct,v,172.0,272.0,117.0,-10.0,false)
+        tag(canvas,"KM/H",317.0,298.0,14.0,white)
+        tag(canvas,watts,485.0,341.0,ws+2.0,tint)
+        tag(canvas,gText,479.0,370.0,19.0,flow)
+        tag(canvas,soc,709.0,325.0,strLen(soc)>3 ? 39.0 : 46.0,bat)
+        tag(canvas,rangeText,709.0,364.0,20.0,gold)
+        tag(canvas,volt,709.0,387.0,16.0,white)
+        if level > 0 { canvas.drawArc(cx:710.0,cy:350.0,radius:86.0,startDeg:145.0,endDeg:145.0+255.0*capacity,color:col,lineWidth:2.5) }
+        if !nav { tag(canvas,gs,124.0,105.0,34.0,col) }
         for j in 0..<25 {
-            let a = 2.552+toDouble(j)*0.0491
-            let lit = dClamp(part*25.0-(regen ? 24.0-toDouble(j) : toDouble(j)),0.0,1.0)
-            if lit > 0.0001 {
-                canvas.drawLine(x1:161.0+137.0*dCos(a),y1:206.0+137.0*dSin(a),x2:161.0+128.0*dCos(a),y2:206.0+128.0*dSin(a),color:withAlpha(tint,lit),width:4.1)
-            }
-        }
-        if parked {
-            canvas.drawText(text:direct ? "READY" : "NO BLE",x:79.0,y:302.0,size:16.0,weight:DashFontWeight.bold,color:direct ? pal.accentRegen : gold,align:DashTextAlign.center)
-            canvas.drawText(text:clock.value,x:201.0,y:302.0,size:18.0,weight:DashFontWeight.bold,color:white,align:DashTextAlign.center,monoDigits:true)
-        } else {
-            for j in 0..<4 {
-                let wave = DashPath()
-                for k in 0..<29 {
-                    let xx = 12.0*toDouble(k)
-                    let h = dSin(xx*0.048+toDouble(j)*0.7+signG*air*2.0)*(3.6+10.0*force)
-                    let yy = 300.0+h+toDouble(j)*1.93+dMax(0.0,xx-220.0)*(0.05*toDouble(j)-0.13)
-                    if k == 0 || (xx >= 84.0 && xx <= 204.0) { wave.moveTo(xx,yy) } else { wave.lineTo(xx,yy) }
-                }
-                canvas.strokePath(path:wave,color:withAlpha(j == 2 ? white : flow,(j == 2 ? 0.66 : 0.38)+0.2*force),lineWidth:j == 2 ? 1.7 : 1.3)
-            }
-            let gs = (signed >= 0.009 ? "+" : "")+fmt2(dAbs(signed)<0.009 ? 0.0 : signed)+" G"
-            canvas.drawText(text:gs,x:144.0,y:304.0,size:19.0,weight:DashFontWeight.bold,color:force < 0.04 ? mute : flow,align:DashTextAlign.center,monoDigits:true)
-            railStar(canvas,93.0,304.0,4.0+force*2.0,flow)
-            railStar(canvas,196.0,304.0,4.0+force*2.0,flow)
+            let u = toDouble(j)/24.0
+            let x = 364.0+238.0*u
+            let y = 340.0-69.0*u-13.0*u*u
+            canvas.drawLine(x1:x,y1:y,x2:x+4.0,y2:y-9.0,color:withAlpha(tint,0.19+0.81*dClamp(part*25.0-toDouble(j),0.0,1.0)),width:2.8)
         }
     }
-    if !nav {
-        canvas.drawText(text:nightName(rider),x:121.0,y:77.0,size:rider == "2" ? 15.0 : (strLen(nightName(rider)) >= 8 ? 16.0 : 20.0),weight:DashFontWeight.bold,color:white,align:DashTextAlign.center,kern:0.45)
-    }
-    if ctx.signals.hasVehicleGear {
-        let gs = strLen(gear)>1 ? (nav ? 29.0 : 39.0) : (nav ? 41.0 : 54.0)
-        canvas.drawText(text:gear,x:nav ? 295.0 : 225.0,y:85.0,size:gs,weight:DashFontWeight.heavy,color:col,align:DashTextAlign.center,glowColor:pal.bgPrimary)
-    } else if !nav {
-        railStar(canvas,229.0,86.0,16.0,gold)
-        railStar(canvas,229.0,86.0,8.0,col)
-    }
-    let sp = strLen(speed)>2 ? (nav ? 87.0 : 105.0) : (nav ? 90.0 : 141.0)
-    canvas.drawText(text:speed,x:nav ? 136.0 : 148.0,y:nav ? 260.0 : 191.0,size:sp,weight:DashFontWeight.heavy,color:white,align:DashTextAlign.center,monoDigits:true,glowColor:withAlpha(col,0.26),kern:-3.0)
-    let ty = nav ? 315.0 : 268.0
-    let readout = ctx.signals.hasPower ? (fmt0(w)+" W") : "-- W"
-    canvas.drawText(text:"km/h",x:nav ? 74.0 : 83.0,y:ty,size:21.0,weight:DashFontWeight.bold,color:white,align:DashTextAlign.center)
-    let slash = nav ? 109.0 : 119.0
-    canvas.drawLine(x1:slash+3.0,y1:ty-10.0,x2:slash-3.0,y2:ty+10.0,color:gold,width:1.5)
-    canvas.drawText(text:readout,x:nav ? 179.0 : 190.0,y:ty,size:strLen(readout)>7 ? 19.0 : (strLen(readout)>6 ? 22.0 : 26.0),weight:DashFontWeight.bold,color:tint,align:DashTextAlign.center,monoDigits:true)
-    let tires = hasPriorityTirePressure(ctx)
-    // Keep the trip block stationary regardless of TPMS availability.
-    let row = 354.0
-    let stop = 389.0
-    canvas.fillLinearGradient(rect:DashRect(x:0.0,y:row-16.0,width:270.0,height:stop-row+33.0),x1:0.0,y1:row-16.0,x2:0.0,y2:stop+17.0,colors:[rgba(6.0,10.0,19.0,0.0),rgba(6.0,10.0,19.0,0.75),rgba(6.0,10.0,19.0,0.73),rgba(6.0,10.0,19.0,0.0)])
-    canvas.drawLine(x1:20.0,y1:row-15.0,x2:260.0,y2:row-15.0,color:withAlpha(gold,0.45),width:1.05)
-    railStar(canvas,135.0,row-15.0,4.3,gold)
-    let top = formatSingleMetric(kind:MetricKind.maxSpeed,ctx:ctx,pal:pal)
-    nightStat(canvas,16.0,row,"TRIP",direct || s.usesVehicleTripDistance ? trip.value : "--","km")
-    nightStat(canvas,145.0,row,"TIME",direct || s.usesVehicleRunningTime ? nightDuration(s.displayedTripDurationSec) : "--","")
-    nightStat(canvas,16.0,stop,"MAX",direct ? top.value : "--","km/h")
-    nightStat(canvas,145.0,stop,"AVG",direct ? avg.value : "--","km/h")
-    // Represent only vehicle battery in the ring. Fall back to clock and source.
-    let level = ctx.battery.percent ?? -1
-    let charge = level >= 0 && level < 16 ? pal.accentDanger : gold
-    if level >= 0 {
-        let angle = 163.8+212.4*toDouble(level)/100.0
-        if level > 0 {
-            canvas.drawArc(cx:738.0,cy:346.0,radius:75.0,startDeg:163.8,endDeg:angle,color:charge,lineWidth:4.0)
-        }
-        railStar(canvas,738.0+75.0*dCos(angle*0.01745329252),346.0+75.0*dSin(angle*0.01745329252),7.0,white)
-    }
-    let main = level >= 0 ? ctx.battery.percentText : (ctx.battery.voltageText ?? clock.value)
-    let sub = s.vehicleRangeKm != nil ? fmt1(s.vehicleRangeKm ?? 0.0)+" km" : (direct ? "BLE" : "NO BLE")
-    let tm = s.weather.temperatureC
-    let hasTemp = tm != nil
-    let hasVolt = level >= 0 && ctx.battery.voltageText != nil
-    let extra = hasVolt || hasTemp
-    // Badge is tied only to the resolved battery channel. Weather remains labelled.
-    let smart = s.batterySourceKind == BatterySourceKind.smartBMS
-    if smart {
-        canvas.drawText(text:"BMS",x:738.0,y:283.5,size:12.0,weight:DashFontWeight.bold,color:col,align:DashTextAlign.center,kern:1.1)
-    }
-    let size = strLen(main)>4 ? 28.0 : (strLen(main)>3 ? 32.0 : 36.0)
-    canvas.drawText(text:main,x:738.0,y:extra ? (smart ? 308.0 : 305.0) : 315.0,size:size,weight:DashFontWeight.heavy,color:level >= 0 && level < 16 ? charge : white,align:DashTextAlign.center,monoDigits:true)
-    canvas.drawText(text:sub,x:738.0,y:extra ? 334.0 : 348.0,size:strLen(sub)>7 ? 16.0 : 21.0,weight:DashFontWeight.bold,color:gold,align:DashTextAlign.center,monoDigits:true)
-    let degrees = "AIR "+fmt0(tm ?? 0.0)+"°C"
-    let voltsText = ctx.battery.voltageText ?? ""
-    if hasVolt && hasTemp {
-        canvas.drawText(text:voltsText,x:702.0,y:357.0,size:strLen(voltsText)>5 ? 13.5 : 15.0,weight:DashFontWeight.bold,color:white,align:DashTextAlign.center,monoDigits:true)
-        canvas.drawLine(x1:731.0,y1:350.0,x2:731.0,y2:364.0,color:withAlpha(gold,0.66),width:1.1)
-        canvas.drawText(text:degrees,x:768.0,y:357.0,size:strLen(degrees)>7 ? 12.5 : 14.0,weight:DashFontWeight.semibold,color:white,align:DashTextAlign.center,monoDigits:true)
-    } else if extra {
-        canvas.drawText(text:hasTemp ? degrees :  "VOLT "+voltsText,x:738.0,y:357.0,size:16.5,weight:DashFontWeight.bold,color:white,align:DashTextAlign.center,monoDigits:true)
-    }
-    // The OEM cruise notification begins at y=404. Both wheel readings end above it.
-    if tires {
-        canvas.fillLinearGradient(rect:DashRect(x:625.0,y:370.0,width:223.0,height:38.0),x1:0.0,y1:370.0,x2:0.0,y2:408.0,colors:[rgba(5.0,8.0,17.0,0.0),rgba(5.0,8.0,17.0,0.78),rgba(5.0,8.0,17.0,0.76),rgba(5.0,8.0,17.0,0.0)])
-        canvas.drawLine(x1:642.0,y1:375.0,x2:834.0,y2:375.0,color:withAlpha(gold,0.43),width:1.05)
-        railStar(canvas,738.0,375.0,4.2,gold)
-        drawTirePressureWidget(canvas:canvas,rect:DashRect(x:634.0,y:379.0,width:210.0,height:23.0),ctx:ctx,pal:pal,showFrame:false)
+    let left = id == "0" ? 20.0 : (id == "2" ? 568.0 : (id == "3" ? 199.0 : 18.0))
+    let row = id == "0" ? 412.0 : (id == "2" ? 342.0 : (id == "3" ? 435.0 : 448.0))
+    let step = id == "3" ? 116.0 : (id == "4" ? 149.0 : 131.0)
+    let second = id == "4" ? row : row+24.0
+    let next = id == "4" ? left+step*2.0 : left
+    nightStat(canvas,left,row,"TRIP",dist,id == "3" ? "" : "km")
+    nightStat(canvas,left+step,row,"TIME",duration,"")
+    nightStat(canvas,next,second,"MAX",maxText,"")
+    nightStat(canvas,next+step,second,"AVG",avgText,"")
+    let tireX = id == "0" ? 14.0 : (id == "2" ? 566.0 : (id == "3" ? 434.0 : 351.0))
+    let tireY = id == "0" ? 449.0 : (id == "2" ? 381.0 : (id == "3" ? 440.0 : 397.0))
+    if tires { drawTirePressureWidget(canvas:canvas,rect:DashRect(x:tireX,y:tireY,width:id == "3" ? 200.0 : 232.0,height:22.0),ctx:ctx,pal:pal,showFrame:false) }
+    let ax = id == "0" ? 517.0 : (id == "2" ? 738.0 : (id == "3" ? 751.0 : 204.0))
+    let ay = id == "0" ? 454.0 : (id == "2" ? 309.0 : (id == "3" ? 277.0 : 407.0))
+    if smart { tag(canvas,"BMS",ax-77.0,ay,13.5,col) }
+    if temp != nil { tag(canvas,"AIR "+fmt0(temp ?? 0.0)+"°C",ax,ay,15.0,white) }
+    if !direct && id != "3" { tag(canvas,"NO BLE",555.0,72.0,15.0,pal.accentWarn) }
+    if nav {
+        if id == "4" { canvas.fillRect(rect:DashRect(x:257.0,y:84.0,width:37.0,height:28.0),color:rgba(4.0,4.0,6.0)) }
+        canvas.save()
+        canvas.translate(dx:0.0,dy:12.0)
+        canvas.scale(sx:id == "4" ? 1.14 : 1.0,sy:0.76)
+        routeEN(canvas,ctx,col)
+        canvas.restore()
+        tag(canvas,gs,228.0,71.0,25.0,col)
     }
     canvas.restore()
 }

@@ -8,19 +8,22 @@
 | --- | --- | --- |
 | [NIGHTLINE G](#nightline-g) · 四位角色 | `themes/nightline_g_vivid` | [5.0.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v5.0.0.ndtheme) |
 | [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.3.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.3.0.ndtheme) |
-| [NIGHTLINE CRIMSON](#nightline-crimson) · 战斗版 | `themes/nightline_crimson` | [1.0.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_crimson-v1.0.0.ndtheme) |
+| [NIGHTLINE CRIMSON](#nightline-crimson) · 战斗版 | `themes/nightline_crimson` | [2.0.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_crimson-v2.0.0.ndtheme) |
 
 ## NIGHTLINE CRIMSON
 
-独立安装，保留原有 NIGHTLINE G 和 EDGE STRIKE。仪表显示车辆实际档位，停车和匀速时仍有眨眼、呼吸与发丝动作。
+**2.0.0 · UNLEASHED** 沿用 `nightline_crimson` 的安装 ID。换挡时仪表随角色切换，车速和功率使用车辆上报的实时数据。原车浮窗与巡航提示区域保留给系统。四档在停车和匀速时也会眨眼，发丝与光效独立计时。
 
-| A / E · Kafka | D · Xuan Quan | S · Firefly | X1 / X2 · Acheron |
-| --- | --- | --- | --- |
-| 玫红丝线与蝶翼 | 翡翠剑光与龙影 | 绯红装甲与推进焰 | 琥珀日蚀与刀光 |
+| 档位 | 角色 | 布局与动效 |
+| --- | --- | --- |
+| A / E | Kafka | 丝线牵引车速，蝶翼和光点随风摆动，蛛网宝石显示电量 |
+| D | Xuan Quan | 青龙环绕车速，龙鳞按功率点亮，龙珠显示电量 |
+| S | Firefly | 红色驾驶舱，装甲推进光与双能量槽。1500 W 点火，4000 W 进入 OVERDRIVE |
+| X1 / X2 | Acheron | 斜向车速和刀锋刻度，日蚀显示电量，回收时流光反向 |
 
-![战斗版四档模拟画面](examples/nightline_crimson/Lineup.jpg)
+![四档模拟骑行](examples/nightline_crimson/Lineup.jpg)
 
-[32 秒换挡演示](examples/nightline_crimson/Nightline-Crimson.mp4) · [导航预览](examples/nightline_crimson/navigation.jpg) · [绘制代码](themes/nightline_crimson/CrimsonTheme.swift)
+[32 秒换挡演示](examples/nightline_crimson/Nightline-Crimson.mp4) · [原车浮窗和巡航提示模拟](examples/nightline_crimson/OEM.jpg) · [导航预览](examples/nightline_crimson/navigation.jpg) · [绘制代码](themes/nightline_crimson/CrimsonTheme.swift) · [1.0.0 旧版安装包](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_crimson-v1.0.0.ndtheme)
 
 ## EDGE STRIKE
 
