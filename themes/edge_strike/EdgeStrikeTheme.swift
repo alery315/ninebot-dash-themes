@@ -129,32 +129,57 @@ private func label(_ c:DashCanvas,_ word:String,_ x:Double,_ y:Double,_ size:Dou
 private func flare(_ c:DashCanvas,_ x:Double,_ y:Double,_ r:Double,_ col:DashColor,_ a:Double) {
     c.drawRadialGlow(cx:x,cy:y,radius:r,innerColor:withAlpha(col,a),outerColor:withAlpha(col,0.0))
 }
-// Keep the optics anchored to each visor, independent of the energy ribbons.
-private func helmet(_ c:DashCanvas,_ unit:String,_ pulse:Double,_ drive:Double,_ load:Double) {
+// Two opposing metal eyelids cover the emissive pixels baked into the artwork.
+// Run on render time even when BLE acceleration and vehicle power are zero.
+private func visorShutter(_ c:DashCanvas,_ x:Double,_ y:Double,_ dx:Double,_ dy:Double,_ height:Double,_ closed:Double,_ hue:DashColor) {
+    if closed < 0.002 { return }
+    let cover = rgba(6.0,9.0,16.0,1.0)
+    let lip = withAlpha(hue,0.23)
+    for n in 0..<2 {
+        let dir = n == 0 ? -1.0 : 1.0
+        let base = y+height*dir
+        let seam = y+dir*(height*(1.0-closed)-0.65*closed)
+        let p = DashPath()
+        p.moveTo(x-dx*0.69,base+dy*0.69)
+        p.lineTo(x+dx*0.69,base-dy*0.69)
+        p.lineTo(x+dx,seam-dy)
+        p.lineTo(x-dx,seam+dy)
+        p.close()
+        c.fillPath(path:p,color:cover)
+        c.drawLine(x1:x-dx,y1:seam+dy,x2:x+dx,y2:seam-dy,color:lip,width:0.85)
+    }
+}
+
+private func helmet(_ c:DashCanvas,_ unit:String,_ pulse:Double,_ drive:Double,_ load:Double,_ t:Double) {
     let hornet = unit == "0"
     let falcon = unit == "1"
     let side = unit == "2"
-    let cx = hornet ? 299.0 : (falcon ? 333.0 : (side ? 457.0 : 475.0))
-    let cy = hornet ? 165.0 : (falcon ? 122.0 : (side ? 122.0 : 175.0))
-    let w = hornet ? 90.0 : (falcon ? 90.0 : (side ? 106.0 : 110.0))
-    let h = hornet ? 94.0 : (falcon ? 92.0 : (side ? 104.0 : 112.0))
-    let lift = 1.4*drive-0.65*pulse
-    c.drawImage(name:"helm"+unit,cx:cx,cy:cy+lift,width:w,height:h)
+    let period = hornet ? 5.6 : (falcon ? 5.1 : (side ? 4.6 : 6.0))
+    let cycle = dRem(t,period)
+    let age = cycle-1.2
+    let down = hornet ? 0.11 : (falcon ? 0.16 : (side ? 0.13 : 0.30))
+    let pause = side ? 0.085 : 0.11
+    let up = unit == "3" ? 0.23 : 0.16
+    let stroke = dMin(age/down,1.0-(age-down-pause)/up)
+    let second = hornet ? dMin((age-0.49)/0.10,(0.82-age)/0.15) : 0.0
+    let u = dClamp(dMax(stroke,second),0.0,1.0)
+    let closed = u*u*(3.0-2.0*u)
     let hue = hornet ? rgba(24.0,242.0,255.0) : (falcon ? rgba(47.0,177.0,255.0) : (side ? rgba(255.0,53.0,234.0) : rgba(255.0,32.0,22.0)))
-    let energy = dMin(1.0,0.26+0.23*pulse+0.40*drive+0.17*load)
-    let y = cy+lift+(hornet ? 7.4 : (falcon ? 7.0 : (side ? 3.5 : 5.2)))
+    let energy = (1.0-closed)*dMin(1.0,0.26+0.23*pulse+0.40*drive+0.17*load)
+    let y = hornet ? 178.0 : (falcon ? 175.0 : (side ? 174.0 : 179.5))
     for j in 0..<2 {
-        if !side || j == 0 {
+        if (!side && !hornet) || j == 0 {
             let sign = j == 0 ? -1.0 : 1.0
-            let x = cx+sign*(hornet ? 11.4 : (falcon ? 11.8 : (side ? 14.8 : 14.0)))
-            let dx = side ? 7.2 : sign*5.0
-            let dy = side ? 2.7 : 2.5
+            let x = hornet ? 322.0 : (falcon ? 338.0+sign*20.0 : (side ? 465.0 : 481.0+sign*16.0))
+            let dx = hornet ? -14.0 : (side ? 14.0 : (falcon ? 11.0 : 10.0)*sign)
+            let dy = hornet ? 9.0 : (side ? 7.5 : (falcon ? 5.8 : 2.8))
             flare(c,x,y,8.0+5.0*drive,hue,energy*0.84)
-            c.drawLine(x1:x-dx,y1:y+dy,x2:x+dx,y2:y-dy,color:withAlpha(hue,energy),width:2.7)
-            c.drawLine(x1:x-dx*0.61,y1:y+dy*0.61,x2:x+dx*0.61,y2:y-dy*0.61,color:withAlpha(railPalette.textPrimary,energy),width:1.15)
+            c.drawLine(x1:x-dx*0.66,y1:y+dy*0.66,x2:x+dx*0.66,y2:y-dy*0.66,color:withAlpha(hue,energy),width:2.7)
+            c.drawLine(x1:x-dx*0.43,y1:y+dy*0.43,x2:x+dx*0.43,y2:y-dy*0.43,color:withAlpha(railPalette.textPrimary,energy),width:1.15)
             if drive > 0.3 {
-                c.drawLine(x1:x,y1:y,x2:x+sign*drive*22.0,y2:y-0.8,color:withAlpha(hue,(drive-0.3)*0.55),width:1.0)
+                c.drawLine(x1:x,y1:y,x2:x+sign*drive*22.0,y2:y-0.8,color:withAlpha(hue,(1.0-closed)*(drive-0.3)*0.55),width:1.0)
             }
+            visorShutter(c,x,y,dx,dy,hornet ? 8.5 : (unit == "3" ? 5.5 : 7.0),closed,hue)
         }
     }
 }
@@ -165,7 +190,7 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
     let drive = dMin(1.0,0.55*load+0.75*kick)
     let white = railPalette.textPrimary
     let a = reverse ? 1.0-phase : phase
-    helmet(c,unit,pulse,drive,load)
+    helmet(c,unit,pulse,drive,load,t)
     flare(c,735.0,70.0,224.0,col,0.07+0.06*pulse)
     if unit == "0" {
         for j in 0..<22 {
@@ -198,7 +223,7 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
     } else if unit == "1" {
         for j in 0..<2 {
             let side = j == 0 ? -1.0 : 1.0
-            let x = 333.0+side*128.0
+            let x = 338.0+side*148.0
             flare(c,x,134.0,37.0,col,0.22+0.63*drive)
             for n in 0..<6 {
                 let i = toDouble(n)
@@ -240,9 +265,9 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
         for j in 0..<38 {
             let i = toDouble(j)
             let angle = 2.61+i*0.108
-            let r = 158.0+4.0*dSin(t*2.4+i)
-            let x = 479.0+r*dCos(angle)
-            let y = 168.0+r*dSin(angle)
+            let r = 115.0+3.0*dSin(t*2.4+i)
+            let x = 481.0+r*dCos(angle)
+            let y = 137.0+r*dSin(angle)
             let v = 0.5+0.5*dSin(i*2.82+t*3.1)
             flare(c,x,y,11.0+v*13.0+12.0*drive,col,0.11+v*(0.15+0.31*hot))
             if hot > 0.9 && v > 0.44 {
@@ -261,15 +286,15 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
                 c.drawLine(x1:x,y1:y,x2:x+h*17.0,y2:y-7.0,color:withAlpha(col,drive*(1.0-f)),width:2.3)
             }
         }
-        let radius = 157.0+68.0*a
-        c.drawArc(cx:479.0,cy:168.0,radius:radius,startDeg:172.0,endDeg:372.0,color:withAlpha(sun,0.65*drive*dSin(a*3.14159)),lineWidth:2.0)
+        let radius = 116.0+54.0*a
+        c.drawArc(cx:481.0,cy:137.0,radius:radius,startDeg:172.0,endDeg:372.0,color:withAlpha(sun,0.65*drive*dSin(a*3.14159)),lineWidth:2.0)
     } else {
-        flare(c,54.0,82.0,64.0,col,0.38+0.61*drive)
+        flare(c,80.0,105.0,64.0,col,0.38+0.61*drive)
         for j in 0..<21 {
             let i = toDouble(j)
             let f = dRem(a+i*0.618,1.0)
-            let x = 58.0+f*(50.0+287.0*drive)+48.0*dSin(i*1.96)
-            let y = 80.0+310.0*f
+            let x = 78.0+f*(50.0+287.0*drive)+48.0*dSin(i*1.96)
+            let y = 100.0+280.0*f
             let r = (5.0+8.0*drive)*(0.65+0.32*dCos(t*3.0+i))
             let z = t+i*2.35
             let p = DashPath()
@@ -285,7 +310,7 @@ private func edgeFX(_ c:DashCanvas,_ unit:String,_ col:DashColor,_ t:Double,_ ph
             let start = 103.0+a*52.0
             c.drawArc(cx:304.0,cy:91.0,radius:r,startDeg:start,endDeg:start+43.0,color:withAlpha(col,drive*(0.70-toDouble(j)*0.16)*dSin(a*3.14159)),lineWidth:2.0)
         }
-        railStar(c,54.0,82.0,11.0+25.0*kick,white)
+        railStar(c,80.0,105.0,11.0+25.0*kick,white)
     }
 }
 private func edgeBar(_ c:DashCanvas,_ x:Double,_ y:Double,_ width:Double,_ dy:Double,_ frac:Double,_ color:DashColor,_ count:Int) {
@@ -396,8 +421,8 @@ func drawEdgeStrikeTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: 
     edgeFX(canvas,unit,flow,t,phase,part,force,intro,regen || signed < -0.010)
     if shift < 1.0 {
         if unit == "3" {
-            canvas.fillCircle(cx:479.0,cy:168.0,radius:155.0*(1.0-shift),color:rgba(5.0,1.0,4.0,0.70*intro))
-            canvas.drawArc(cx:479.0,cy:168.0,radius:155.0+shift*55.0,startDeg:150.0,endDeg:372.0,color:withAlpha(col,intro),lineWidth:3.2)
+            canvas.fillCircle(cx:481.0,cy:137.0,radius:155.0*(1.0-shift),color:rgba(5.0,1.0,4.0,0.70*intro))
+            canvas.drawArc(cx:481.0,cy:137.0,radius:116.0+shift*55.0,startDeg:150.0,endDeg:372.0,color:withAlpha(col,intro),lineWidth:3.2)
         } else if unit == "2" {
             let cut = 820.0*shift
             canvas.drawLine(x1:cut+170.0,y1:44.0,x2:cut-218.0,y2:480.0,color:withAlpha(col,intro),width:4.0)

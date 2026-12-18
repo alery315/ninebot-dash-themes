@@ -7,11 +7,13 @@
 | 主题 | Git 导入子目录 | 离线安装包 |
 | --- | --- | --- |
 | [NIGHTLINE G](#nightline-g) · 六档角色 | `themes/nightline_g_vivid` | [4.1.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v4.1.0.ndtheme) |
-| [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.1.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.1.0.ndtheme) |
+| [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.2.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.2.0.ndtheme) |
 
 ## EDGE STRIKE
 
-1.1.0 为四档分别绘制了独立头甲，眼部发光随功率及纵向 G 值变化。原有布局、档位映射和仪表读数保持不变。点击查看[四档面甲新旧对比](examples/edge_strike/Visors.jpg)。
+**1.2.0 · REFORGED** 重绘四台机甲，沿用原有主题 ID 和四档布局。眼甲独立计时，停车或匀速时也会眨眼。E 快速双眨，D 双眼同步闭合，S 缓慢收拢，X1 顺着侧脸斜向闭合。纵向 G 与功率继续控制光效强度。
+
+[零功率、零 G 的四档眨眼特写](examples/edge_strike/Blink.mp4) · [旧版 1.1.0 面甲对比](examples/edge_strike/Visors.jpg)
 
 E 档黄蜂撑地起跑，D 档游隼展翼，S 档蚀日与红色速度环联动，X1 档裂晶沿高踢轨迹释放碎片。导航时四档共用左侧转向和车速区。其他档位沿用黄蜂布局，档位标识以车辆上报为准。
 
