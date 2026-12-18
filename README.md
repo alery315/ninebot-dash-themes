@@ -1,6 +1,6 @@
 # NinebotDash · 5 英寸投屏主题合集
 
-两套主题适配 848 × 480 仪表，采用英文读数。速度和功率满刻度为 100 km/h 和 10,000 W，超出满刻度时保留实际数字。刻度不改变车辆设置。
+三套主题适配 848 × 480 仪表，采用英文读数。速度和功率满刻度为 100 km/h 和 10,000 W，超出满刻度时保留实际数字。刻度不改变车辆设置。
 
 [安装方法](#安装方法) · [制作新主题](docs/guide.md)
 
@@ -8,6 +8,19 @@
 | --- | --- | --- |
 | [NIGHTLINE G](#nightline-g) · 四位角色 | `themes/nightline_g_vivid` | [5.0.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_g_vivid-v5.0.0.ndtheme) |
 | [EDGE STRIKE](#edge-strike) · 四档机甲 | `themes/edge_strike` | [1.3.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/edge_strike-v1.3.0.ndtheme) |
+| [NIGHTLINE CRIMSON](#nightline-crimson) · 战斗版 | `themes/nightline_crimson` | [1.0.0](https://raw.githubusercontent.com/alery315/ninebot-dash-themes/main/packages/nightline_crimson-v1.0.0.ndtheme) |
+
+## NIGHTLINE CRIMSON
+
+独立安装，保留原有 NIGHTLINE G 和 EDGE STRIKE。仪表显示车辆实际档位，停车和匀速时仍有眨眼、呼吸与发丝动作。
+
+| A / E · Kafka | D · Xuan Quan | S · Firefly | X1 / X2 · Acheron |
+| --- | --- | --- | --- |
+| 玫红丝线与蝶翼 | 翡翠剑光与龙影 | 绯红装甲与推进焰 | 琥珀日蚀与刀光 |
+
+![战斗版四档模拟画面](examples/nightline_crimson/Lineup.jpg)
+
+[32 秒换挡演示](examples/nightline_crimson/Nightline-Crimson.mp4) · [导航预览](examples/nightline_crimson/navigation.jpg) · [绘制代码](themes/nightline_crimson/CrimsonTheme.swift)
 
 ## EDGE STRIKE
 
@@ -50,7 +63,7 @@ E 档黄蜂撑地起跑，D 档游隼展翼，S 档蚀日与红色速度环联�
 https://github.com/alery315/ninebot-dash-themes
 ```
 
-留空子目录可从合集选择主题。只安装机甲时，子目录填 `themes/edge_strike`。只安装夜行列车时填 `themes/nightline_g_vivid`。
+留空子目录可从合集选择主题。只安装机甲时，子目录填 `themes/edge_strike`。战斗版填 `themes/nightline_crimson`，原版夜行列车填 `themes/nightline_g_vivid`。
 
 网络不稳时，可下载页首对应的离线安装包，从 App 的本地文件入口导入。GitHub 的 **Download ZIP** 包含源码、工具和视频，超出单主题容量限制。本地包和 Git 版可能在主题页各显示一份。
 
@@ -68,6 +81,6 @@ python3 tools/theme.py check
 
 ## 来源
 
-EDGE STRIKE 使用 AI 辅助生成的原创机甲插画。NIGHTLINE G 为非官方同人作品，角色与原画相关权利归《崩坏：星穹铁道》及相应权利人所有。演示使用模拟数据，未覆盖全部实车状态。主题保留清单中的 `UNLICENSED` 标识。
+EDGE STRIKE 使用 AI 辅助生成的原创机甲插画。NIGHTLINE G 和 NIGHTLINE CRIMSON 为非官方同人作品，角色与原画相关权利归《崩坏：星穹铁道》及相应权利人所有。演示使用模拟数据，未覆盖全部实车状态。主题保留清单中的 `UNLICENSED` 标识。
 
 上游项目为 Fancy（zyfzsi）的 [NinebotDash v1.7.1](https://github.com/zyfzsi/NinebotDash/tree/v1.7.1)。[打包工具](vendor/ninebotdash/theme_pkg.py) 按上游原样保留，随附 [LICENSE](vendor/ninebotdash/LICENSE) 和 [NOTICE](vendor/ninebotdash/NOTICE)。

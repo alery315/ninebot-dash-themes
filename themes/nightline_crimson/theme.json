@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "nightline_crimson",
+  "name": "NIGHTLINE CRIMSON",
+  "shortTag": "CRIM",
+  "subtitle": "Combat / 100 km/h / 10000 W",
+  "description": "A/E Kafka, D Xuan Quan, S Firefly, X1/X2 Acheron. Independent eye and hair animation with reactive threads, jade waves, crimson ignition and eclipse slashes. English turn guidance.",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.1",
+  "author": "Trailblazer",
+  "license": "UNLICENSED",
+  "appearance": "dark",
+  "brands": [
+    "ninebot"
+  ],
+  "screens": [
+    "5inch"
+  ],
+  "tags": [
+    "scifi",
+    "navigation"
+  ],
+  "entryFile": "CrimsonTheme.swift",
+  "entry": "drawCrimsonTheme",
+  "assets": [
+    "assets/body0.png",
+    "assets/body2.png",
+    "assets/body3.png",
+    "assets/body4.png",
+    "assets/express.png",
+    "assets/lid0f1.png",
+    "assets/lid0f2.png",
+    "assets/lid2f1.png",
+    "assets/lid2f2.png",
+    "assets/lid3f1.png",
+    "assets/lid3f2.png",
+    "assets/lid4f1.png",
+    "assets/lid4f2.png",
+    "assets/rail.png",
+    "assets/sky0.png",
+    "assets/sky2.png",
+    "assets/sky3.png",
+    "assets/sky4.png"
+  ],
+  "capabilities": {
+    "reactive": true,
+    "navigation": true,
+    "mapBackdrop": false,
+    "continuousDynamic": true,
+    "fullScreenMap": false,
+    "requiresNinebotBLE": false,
+    "usesGear": true,
+    "nitroOpaqueTakeover": false,
+    "customWallpaper": false
+  },
+  "preview": "preview.jpg"
+}
