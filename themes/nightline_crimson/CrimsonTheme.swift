@@ -38,7 +38,7 @@ private func railStar(_ c: DashCanvas, _ x: Double, _ y: Double, _ r: Double, _ 
 
 // Keep the reported gear for the HUD. Only the artwork is shared.
 private func nightPassenger(_ gear:String) -> String {
-    if gear == "D" { return "2" }
+    if gear == "E" { return "2" }
     if gear == "S" { return "3" }
     if gear == "X1" || gear == "x1" || gear == "X2" || gear == "x2" { return "4" }
     return "0"
@@ -93,7 +93,7 @@ private func nightStat(_ c:DashCanvas, _ x:Double, _ y:Double, _ key:String, _ n
 }
 
 private func ribbonColor(_ gear: String) -> DashColor {
-    if gear == "D" { return rgba(109.0,229.0,205.0) }
+    if gear == "E" { return rgba(109.0,229.0,205.0) }
     if gear == "S" { return rgba(255.0,62.0,66.0) }
     if gear == "X1" || gear == "x1" { return rgba(255.0,162.0,55.0) }
     return rgba(255.0,120.0,180.0)
@@ -145,6 +145,33 @@ private func edgeStrip(_ c:DashCanvas,_ x:Double,_ y:Double,_ width:Double,_ slo
     }
 }
 
+// Keep the eyes at x=470. Fit the portrait from [300,640] into
+// [320,620], giving the spare space to the two instrument backgrounds.
+private func kafkaX(_ x:Double) -> Double {
+    if x < 300.0 { return x*320.0/300.0 }
+    if x > 640.0 { return 620.0+(x-640.0)*228.0/208.0 }
+    return 470.0+(x-470.0)*300.0/340.0
+}
+
+private func sceneArt(_ c:DashCanvas,_ id:String,_ opacity:Double) {
+    if id != "0" {
+        c.drawImage(name:"art"+id,cx:424.0,cy:240.0,width:848.0,height:480.0,alpha:opacity)
+        return
+    }
+    // Each clip reuses the same texture. Keep HUD text outside the transform.
+    for band in 0..<3 {
+        let a = band == 0 ? 0.0 : (band == 1 ? 300.0 : 640.0)
+        let b = band == 0 ? 300.0 : (band == 1 ? 640.0 : 848.0)
+        let left = kafkaX(a)
+        let width = kafkaX(b)-left
+        let ratio = width/(b-a)
+        c.save()
+        c.clipRect(rect:DashRect(x:left,y:0.0,width:width,height:480.0))
+        c.drawImage(name:"art0",cx:left+(424.0-a)*ratio,cy:249.0,width:848.0*ratio,height:525.42,alpha:opacity)
+        c.restore()
+    }
+}
+
 private func unleashed(_ c:DashCanvas,_ id:String,_ t:Double,_ phase:Double,_ orbit:Double,_ power:Double,_ capacity:Double,_ rateV:Double,_ load:Double,_ intro:Double,_ rev:Bool,_ col:DashColor,_ tint:DashColor) {
     let white = railPalette.textPrimary
     let gold = rgba(255.0,215.0,142.0)
@@ -154,14 +181,18 @@ private func unleashed(_ c:DashCanvas,_ id:String,_ t:Double,_ phase:Double,_ or
     let f = rev ? 1.0-phase/6.283185307 : phase/6.283185307
     crimsonGlow(c,728.0,120.0,230.0,col,0.045+0.05*pulse)
     if id == "0" {
+        c.save()
+        c.translate(dx:470.0*(1.0-300.0/340.0),dy:0.0)
+        c.scale(sx:300.0/340.0,sy:1.0)
         hairLock(c,512.0,118.0,550.0,66.0,633.0+wind,187.0,711.0,121.0+wind*2.0,2.0,rgba(191.0,72.0,117.0,0.64))
         hairLock(c,393.0,165.0,353.0,205.0,306.0,84.0+wind,346.0,63.0+wind,-2.0,rgba(153.0,52.0,95.0,0.72))
+        c.restore()
         // Anchors follow the glove. The speed itself never moves.
         for j in 0..<4 {
             let i = toDouble(j)
-            let x = j == 0 ? 104.0 : (j == 1 ? 162.0 : (j == 2 ? 219.0 : 265.0))
+            let x = kafkaX(j == 0 ? 104.0 : (j == 1 ? 162.0 : (j == 2 ? 219.0 : 265.0)))
             let y = j == 0 ? 226.0 : 211.0
-            let tx = j == 0 ? 193.0 : 230.0
+            let tx = kafkaX(j == 0 ? 193.0 : 230.0)
             let ty = j == 0 ? 139.0 : 125.0
             let p = dRem(f+0.25*i,1.0)
             let curve = (5.0-4.2*drive)*dSin(t*2.4+i)
@@ -176,7 +207,7 @@ private func unleashed(_ c:DashCanvas,_ id:String,_ t:Double,_ phase:Double,_ or
             railStar(c,x,y,7.0+2.0*pulse,col)
             railStar(c,x,y,3.2,white)
         }
-        let bx = 324.0+36.0*dSin(t*0.84)
+        let bx = kafkaX(324.0+36.0*dSin(t*0.84))
         let by = 330.0+15.0*dSin(t*1.63)
         for j in 0..<2 {
             let wing = DashPath()
@@ -190,7 +221,7 @@ private func unleashed(_ c:DashCanvas,_ id:String,_ t:Double,_ phase:Double,_ or
         }
         crimsonGlow(c,bx,by,17.0,col,0.53)
         crimsonGlow(c,58.0,167.0,23.0,col,pulse*0.62)
-        let u = 247.0+404.0*f
+        let u = kafkaX(247.0+404.0*f)
         let h = 360.0+30.0*dSin(f*2.15)
         crimsonGlow(c,u,h,17.0,tint,0.36+0.53*drive)
         railStar(c,u,h,3.0+drive*3.0,white)
@@ -261,16 +292,16 @@ private func unleashed(_ c:DashCanvas,_ id:String,_ t:Double,_ phase:Double,_ or
     }
     // Speed controls the moving highlight, independently of the power indicators.
     if id == "0" {
-        let r = 654.0+165.0*capacity
+        let r = kafkaX(654.0+165.0*capacity)
         let h = 302.0-34.0*(1.0-dAbs(2.0*capacity-1.0))
         if capacity > 0.0 {
-            c.drawLine(x1:656.0,y1:302.0,x2:dMin(736.0,r),y2:capacity < 0.5 ? h : 268.0,color:col,width:2.1)
-            if capacity > 0.5 { c.drawLine(x1:736.0,y1:268.0,x2:r,y2:h,color:col,width:2.1) }
+            c.drawLine(x1:kafkaX(656.0),y1:302.0,x2:dMin(kafkaX(736.0),r),y2:capacity < 0.5 ? h : 268.0,color:col,width:2.1)
+            if capacity > 0.5 { c.drawLine(x1:kafkaX(736.0),y1:268.0,x2:r,y2:h,color:col,width:2.1) }
             railStar(c,r,h,4.0+2.5*pulse,white)
         }
         for j in 0..<4 {
             let p = dRem(f+toDouble(j)/4.0,1.0)
-            let x = 246.0+400.0*p
+            let x = kafkaX(246.0+400.0*p)
             let h = 359.0+30.0*dSin(p*2.1)
             railStar(c,x,h,1.5+3.0*rateV,withAlpha(tint,0.55+rateV*0.4))
         }
@@ -472,9 +503,13 @@ func drawCrimsonTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: Rea
     let tires = hasPriorityTirePressure(ctx)
     canvas.save()
     canvas.scale(sx:ctx.screen.width/848.0,sy:ctx.screen.height/480.0)
-    canvas.drawImage(name:"art"+id,cx:424.0,cy:240.0,width:848.0,height:480.0)
+    sceneArt(canvas,id,1.0)
     if shift < 1.0 && old != id {
-        canvas.drawImage(name:"art"+old,cx:424.0,cy:240.0,width:848.0,height:480.0,alpha:0.45*(1.0-shift)*(1.0-shift))
+        sceneArt(canvas,old,0.45*(1.0-shift)*(1.0-shift))
+    }
+    if id == "0" {
+        canvas.translate(dx:0.0,dy:-13.72)
+        canvas.scale(sx:1.0,sy:1.09463)
     }
     unleashed(canvas,id,t,air,orbit,part,capacity,pct,intensity,intro,regen || signed < -0.010,col,tint)
     let blink = blinkValue(t)
@@ -482,7 +517,7 @@ func drawCrimsonTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: Rea
         let lid = blink < 0.079 ? "2" : "1"
         let xx = id == "0" ? 470.0 : (id == "2" ? 190.0 : (id == "3" ? 210.0 : 516.0))
         let yy = id == "0" ? 145.0 : (id == "2" ? 220.0 : (id == "3" ? 215.0 : 147.0))
-        canvas.drawImage(name:"lid"+id+"f"+lid,cx:xx,cy:yy,width:140.0,height:90.0)
+        canvas.drawImage(name:"lid"+id+"f"+lid,cx:xx,cy:yy,width:id == "0" ? 140.0*300.0/340.0 : 140.0,height:90.0)
     }
     canvas.restore()
     canvas.save()
@@ -491,14 +526,14 @@ func drawCrimsonTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: Rea
     if id == "0" {
         racing(canvas,direct,v,164.0,263.0,110.0,0.0,false)
         tag(canvas,"KM/H",165.0,331.0,16.0,white)
-        tag(canvas,watts,175.0,356.0,ws,tint)
-        tag(canvas,gText,164.0,382.0,18.0,flow)
-        tag(canvas,soc,740.0,321.0,strLen(soc)>3 ? 36.0 : 43.0,bat)
-        tag(canvas,rangeText,740.0,353.0,19.0,gold)
-        tag(canvas,volt,740.0,376.0,16.0,white)
-        crimsonGlow(canvas,737.0,269.0,22.0,col,0.23+0.64*capacity)
+        tag(canvas,watts,175.0,362.0,ws,tint)
+        tag(canvas,gText,164.0,385.0,18.0,flow)
+        tag(canvas,soc,kafkaX(740.0),335.0,strLen(soc)>3 ? 36.0 : 43.0,bat)
+        tag(canvas,rangeText,kafkaX(740.0),369.0,19.0,gold)
+        tag(canvas,volt,kafkaX(740.0),391.0,16.0,white)
+        crimsonGlow(canvas,kafkaX(737.0),281.0,22.0,col,0.23+0.64*capacity)
         edgeStrip(canvas,43.0,372.0,60.0,0.0,9,part,tint,6.0)
-        if !nav { tag(canvas,gs,199.0,83.0,strLen(gs)>1 ? 20.0 : 27.0,col) }
+        if !nav { tag(canvas,gs,kafkaX(199.0),77.0,strLen(gs)>1 ? 20.0 : 27.0,col) }
     } else if id == "2" {
         racing(canvas,direct,v,458.0,208.0,103.0,0.0,false)
         tag(canvas,"KM/H",459.0,279.0,16.0,white)
@@ -561,16 +596,16 @@ func drawCrimsonTheme(canvas: DashCanvas, powerFX: PowerFXState, reactiveFX: Rea
         }
     }
     let left = id == "0" ? 20.0 : (id == "2" ? 568.0 : (id == "3" ? 199.0 : 18.0))
-    let row = id == "0" ? 412.0 : (id == "2" ? 342.0 : (id == "3" ? 435.0 : 448.0))
+    let row = id == "0" ? 410.0 : (id == "2" ? 342.0 : (id == "3" ? 435.0 : 448.0))
     let step = id == "3" ? 116.0 : (id == "4" ? 149.0 : 131.0)
-    let second = id == "4" ? row : row+24.0
+    let second = id == "4" ? row : row+(id == "0" ? 27.0 : 24.0)
     let next = id == "4" ? left+step*2.0 : left
     nightStat(canvas,left,row,"TRIP",dist,id == "3" ? "" : "km")
     nightStat(canvas,left+step,row,"TIME",duration,"")
     nightStat(canvas,next,second,"MAX",maxText,"")
     nightStat(canvas,next+step,second,"AVG",avgText,"")
     let tireX = id == "0" ? 14.0 : (id == "2" ? 566.0 : (id == "3" ? 434.0 : 351.0))
-    let tireY = id == "0" ? 449.0 : (id == "2" ? 381.0 : (id == "3" ? 440.0 : 397.0))
+    let tireY = id == "0" ? 454.0 : (id == "2" ? 381.0 : (id == "3" ? 440.0 : 397.0))
     if tires { drawTirePressureWidget(canvas:canvas,rect:DashRect(x:tireX,y:tireY,width:id == "3" ? 200.0 : 232.0,height:22.0),ctx:ctx,pal:pal,showFrame:false) }
     let ax = id == "0" ? 517.0 : (id == "2" ? 738.0 : (id == "3" ? 751.0 : 204.0))
     let ay = id == "0" ? 454.0 : (id == "2" ? 309.0 : (id == "3" ? 277.0 : 407.0))
